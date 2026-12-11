@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/pooli580/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP-zh/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/pooli580/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP-zh?label=release&color=0a84ff"></a>
   <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-22c55e">
   <img alt="upstream" src="https://img.shields.io/badge/upstream-v1.7.0-7c3aed">
   <img alt="language" src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87-0a84ff">
@@ -68,6 +69,8 @@
 ## 五、运行
 
 **环境**：Windows 10/11、Python 3.12、ffmpeg（`tools/ffmpeg.exe`、`tools/ffprobe.exe`，约 210 MB，未随仓库分发）
+
+> 也可以直接下载 [Releases](https://github.com/pooli580/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP-zh/releases/latest) 里打包好的源码压缩包，解压后同样需要自备 ffmpeg 和 Python 环境。
 
 ```powershell
 python -m venv .venv312
