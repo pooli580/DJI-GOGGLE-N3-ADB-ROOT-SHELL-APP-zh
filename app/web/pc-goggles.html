@@ -1,0 +1,182 @@
+      <!-- ============ PC -> Goggles ============ -->
+      <section class="page" id="page-pcstream" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info">
+            <span class="banner-icon"><svg class="i"><use href="#i-monitor"/></svg></span>
+            <div>
+              <h3>PC → 眼镜 · 1080p60 硬件隧道 <span class="badge" data-risk="EXPERIMENTAL">实验性</span></h3>
+              <p>NVENC → USB TCP 5572 → <code>vc8000d</code> → <code>extra_blending</code>。无 JPEG，无 <code>fb_receiver</code>，无额外拷贝。实测 <b>60.0 fps</b>、1080p。请先给 O4 天空端断电：它共享显示 sink，并且可能锁住 D-Log M 色彩模式。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger">
+          <article class="card pcstream-status">
+            <header class="pcstream-hero">
+              <div class="pcstream-state">
+                <div class="label">隧道</div>
+                <span class="pcstream-pill" id="pcPill" data-on="false" role="status" aria-live="polite">
+                  <span class="dot" data-on="false"></span><span id="pcPillText">空闲</span>
+                </span>
+              </div>
+              <div class="pcstream-actions">
+                <button class="btn btn-sm btn-ghost" id="pcRefresh" title="刷新状态"><svg class="i"><use href="#i-refresh"/></svg>刷新</button>
+                <div class="pcstream-toggle">
+                  <button class="btn btn-primary" id="pcStart" data-busy-key="pc_start"><svg class="i"><use href="#i-play"/></svg>开启隧道</button>
+                  <button class="btn btn-danger" id="pcStop" data-busy-key="pc_stop" disabled><svg class="i"><use href="#i-stop"/></svg>关闭隧道</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="pcstream-metrics">
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top">
+                  <span class="label">帧率</span>
+                  <span class="pcstream-legend"><i></i>目标 60</span>
+                </div>
+                <div class="pcstream-value"><span id="pcFps">0</span><small>fps</small></div>
+                <svg class="pcstream-spark" id="pcSparkFps" viewBox="0 0 120 32" preserveAspectRatio="无" aria-hidden="true">
+                  <line class="pcstream-spark-target" x1="0" x2="120" y1="-10" y2="-10" vector-effect="non-scaling-stroke"/>
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top"><span class="label">吞吐</span></div>
+                <div class="pcstream-value"><span id="pcKbps">0</span><small>Mb/s</small></div>
+                <svg class="pcstream-spark" id="pcSparkKbps" viewBox="0 0 120 32" preserveAspectRatio="无" aria-hidden="true">
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-quiet">
+                <div class="pcstream-metric-top"><span class="label">帧数</span></div>
+                <div class="pcstream-value"><span id="pcFrames">0</span></div>
+                <p class="pcstream-metric-note">本次会话已发送</p>
+              </div>
+            </div>
+
+            <p class="hint pcstream-hint" id="pcHint">空闲。先在「连接」页开启 Root 终端，再按「开启隧道」。</p>
+          </article>
+
+          <article class="card pcstream-strip">
+            <h2 class="pcstream-strip-title"><span class="label">设置</span></h2>
+            <div class="pcstream-ctls">
+              <label class="pcstream-ctl">
+                <span>编码</span>
+                <select class="select" id="pcCodecSel">
+                  <option value="h264">H.264 · proven 1080p60</option>
+                  <option value="h265">H.265 · efficient</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl">
+                <span>码率</span>
+                <select class="select" id="pcBitrateSel">
+                  <option value="20000000">20 Mbps</option>
+                  <option value="30000000" selected>30 Mbps</option>
+                  <option value="40000000">40 Mbps</option>
+            <option value="50000000">50 Mbps</option>
+            <option value="60000000">60 Mbps</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>光标</span>
+                <input type="checkbox" id="pcCursor" checked>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>自动 1080p</span>
+                <input type="checkbox" id="pcAutoDisplay" checked>
+              </label>
+            </div>
+            <p class="pcstream-tip">H.264 是默认项。H.265 已在 60 fps / 约 20 Mbps 下测试。请先给 O4 断电。</p>
+            <button class="btn btn-sm" id="pcSave"><svg class="i"><use href="#i-check"/></svg>保存</button>
+          </article>
+        </div>
+
+        <div class="stagger">
+          <article class="card pvg-flow-card">
+            <div class="label">隧道</div>
+            <div class="pvg-flow">
+              <span class="pvg-node">NVENC</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">USB · 192.168.60.2:5572</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">vc8000d</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node is-accent">extra_blending</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">面板 · 60 Hz</span>
+            </div>
+          </article>
+
+          <article class="card pvg-display-card">
+            <div class="label">PC 画面</div>
+            <div class="pvg-display-row">
+              <span id="pcDisplayMode" class="pvg-mode">—</span>
+              <button class="btn btn-sm btn-ghost" id="pcDisplaySwitch">切换到 1080p</button>
+              <button class="btn btn-sm btn-ghost" id="pcDisplayRestore">恢复</button>
+            </div>
+            <p class="pcstream-tip">自动模式在开始前切换，停止时恢复。手动更改前请先关闭隧道。</p>
+          </article>
+        </div>
+
+        <div class="grid pcstream-bottom stagger">
+          <article class="card pcstream-encode">
+            <header class="card-head">
+              <div class="min0"><div class="label">串流</div><h2 class="card-title">发送端统计</h2></div>
+            </header>
+            <dl class="pcstream-kv">
+              <div><dt>分辨率</dt><dd id="pcSize">—</dd></div>
+              <div><dt>编码</dt><dd id="pcCodec">—</dd></div>
+              <div><dt>目标码率</dt><dd id="pcTargetRate">—</dd></div>
+              <div><dt>实际码率</dt><dd id="pcActualRate">—</dd></div>
+              <div><dt>帧率</dt><dd id="pcFpsStat">—</dd></div>
+              <div><dt>已发送帧</dt><dd id="pcFramesStat">—</dd></div>
+              <div><dt>NVENC 编码</dt><dd id="pcEncode">—</dd></div>
+              <div><dt>丢帧</dt><dd id="pcDrops">0</dd></div>
+            </dl>
+          </article>
+
+          <article class="card pcstream-receiver">
+            <header class="card-head">
+              <div class="min0"><div class="label">设备</div><h2 class="card-title">硬件隧道</h2></div>
+            </header>
+            <dl class="pcstream-facts">
+              <div><dt>解码器</dt><dd>avc.vc8000d</dd></div>
+              <div><dt>隧道</dt><dd id="pcTunnel">—</dd></div>
+              <div><dt>设备帧</dt><dd id="pcDeviceFrames">—</dd></div>
+              <div><dt>输入返回</dt><dd id="pcInputEmpty">—</dd></div>
+              <div><dt>UI pid</dt><dd id="pcUi">—</dd></div>
+            </dl>
+            <pre class="console pcstream-log" id="pcLog">Start the tunnel to see device state.</pre>
+          </article>
+        </div>
+
+        <script>
+          (function () {
+            var W = 120, H = 32, N = 30, TARGET = 60;
+            function yOf(v, max) { return (H - 2 - (Math.max(0, v) / max) * (H - 5)).toFixed(1); }
+            function draw(id, samples, floor) {
+              var svg = document.getElementById(id);
+              if (!svg) return 0;
+              var line = svg.querySelector(".pcstream-spark-line"), area = svg.querySelector(".pcstream-spark-area");
+              var pts = (samples || []).slice(-N).map(Number).filter(isFinite);
+              if (pts.length < 2) { line.setAttribute("d", ""); area.setAttribute("d", ""); return 0; }
+              var max = Math.max(floor || 0, Math.max.apply(null, pts)) * 1.12 || 1;
+              var step = pts.length > 1 ? W / (pts.length - 1) : W, x0 = 0;
+              var d = pts.map(function (v, i) { return (i ? "L" : "M") + (x0 + i * step).toFixed(1) + " " + yOf(v, max); }).join("");
+              line.setAttribute("d", d);
+              area.setAttribute("d", d + "L" + W + " " + H + "L" + x0.toFixed(1) + " " + H + "Z");
+              return max;
+            }
+            window.pcSparkline = function (samples, kind) {
+              if (samples && !Array.isArray(samples)) {
+                if (samples.kbps) window.pcSparkline(samples.kbps, "kbps");
+                if (samples.fps) window.pcSparkline(samples.fps, "fps");
+                return;
+              }
+              if (kind === "kbps") { draw("pcSparkKbps", samples, 0); return; }
+              var max = draw("pcSparkFps", samples, TARGET);
+              var t = document.querySelector("#pcSparkFps .pcstream-spark-target");
+              var y = max && TARGET ? yOf(TARGET, max) : -10;
+              if (t) { t.setAttribute("y1", y); t.setAttribute("y2", y); }
+            };
+          })();
+        </script>
+      </section>

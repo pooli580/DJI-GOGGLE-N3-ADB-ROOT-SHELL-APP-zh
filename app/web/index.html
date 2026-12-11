@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en" data-accent="purple" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>N3 ROOT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23007AFF'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pc-goggles.css">
+<link rel="stylesheet" href="goggles-stream.css">
+<link rel="stylesheet" href="apple.css">
+<link rel="stylesheet" href="apple-light.css">
+</head>
+<body data-mode="pending">
+
+<!-- Icon sprite: 24px grid, 1.75 stroke, round joins -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0V7.5zM12 17v4.5"/></symbol>
+  <symbol id="i-goggles" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="4.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><path d="M10.2 12h3.6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M7.5 9.5l3 2.5-3 2.5M13 15h3.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.75-9 4.75-9-4.75 9-4.75z"/><path d="M3 12.75l9 4.75 9-4.75"/><path d="M3 16.75l9 4.75 9-4.75" opacity=".5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 20v-6M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4M2.5 14h5M9.5 8h5M16.5 16h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 10.5A7.5 7.5 0 0 0 6 7.2M4.5 4v4h4M4.5 13.5A7.5 7.5 0 0 0 18 16.8M19.5 20v-4h-4"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><circle cx="12" cy="19" r="2.2"/><path d="M12 16.8V3M12 3l-2 2.6M12 3l2 2.6M12 13.5l-4.5-2.4V8.5M12 11.5l4.5-2.2V7.2"/><path d="M15.5 5.2h2v2h-2z"/><circle cx="7.5" cy="7.6" r="1"/></symbol>
+  <symbol id="i-root" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V5.8L12 3z"/><path d="M12.8 7.8L10 12.4h4l-2.8 4.6"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="5.5" y="9" width="13" height="11" rx="4"/><path d="M8.5 9a3.5 3.5 0 0 1 7 0M9 4.5l1.4 2M15 4.5l-1.4 2M9.8 14h.01M14.2 14h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8h2.8l1.8-2.5h5.8L16.7 8h2.8A1.5 1.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.9 11.5A2 2 0 0 0 9.4 20.5h5.2a2 2 0 0 0 2-1.9L17.5 7M9.5 7V4.5h5V7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3L2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5L4 9.5l5-5"/><path d="M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-4.8-4.8L7 20"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6v5.9l-3.6 1.8v-7.7L4 5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8l-5-5z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v14M6.5 13l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7L11 3.5z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.3" r="1"/><circle cx="14.8" cy="7.3" r="1"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5h11A2.5 2.5 0 1 0 15 6.5v11a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 17.5v-11z"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" aria-label="主屏">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">N3</span>
+      <div>
+        <div class="brand-name">N3 ROOT</div>
+        <div class="brand-sub">眼镜控制台</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+
+      <div class="nav-label">设备</div>
+      <button class="nav-item" data-go="connection"><svg class="i"><use href="#i-plug"/></svg><span>连接</span><kbd>Alt 1</kbd></button>
+      <button class="nav-item" data-go="live"><svg class="i"><use href="#i-goggles"/></svg><span>E420Z</span><kbd>Alt 2</kbd></button>
+      <button class="nav-item" data-go="sparrow"><svg class="i"><use href="#i-radio"/></svg><span>Sparrow2</span><kbd>Alt 3</kbd></button>
+      <button class="nav-item" data-go="pcstream"><svg class="i"><use href="#i-monitor"/></svg><span>PC → 眼镜</span><kbd>Alt 8</kbd></button>
+<button class="nav-item" data-go="gstream"><svg class="i"><use href="#i-camera"/></svg><span>Goggles Stream</span><kbd>Alt 9</kbd></button>
+
+      <div class="nav-label">系统</div>
+      <button class="nav-item" data-go="shell"><svg class="i"><use href="#i-terminal"/></svg><span>Root 终端</span><kbd>Alt 4</kbd></button>
+      <button class="nav-item" data-go="mods"><svg class="i"><use href="#i-layers"/></svg><span>Mods 与界面</span><kbd>Alt 5</kbd></button>
+      <button class="nav-item" data-go="logs"><svg class="i"><use href="#i-list"/></svg><span>日志</span><kbd>Alt 6</kbd></button>
+      <button class="nav-item" data-go="settings"><svg class="i"><use href="#i-sliders"/></svg><span>设置</span><kbd>Alt 7</kbd></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-device">
+        <span class="dot" id="sideDot" data-on="false"></span>
+        <div class="side-device-text">
+          <div class="side-device-name">DJI 眼镜 N3</div>
+          <div class="side-device-sub" id="sideSub">连接中…</div>
+        </div>
+      </div>
+      <div class="side-mock" id="sideMock" hidden>
+        <svg class="i"><use href="#i-info"/></svg>模拟数据 · 浏览器预览
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main" id="main">
+    <header class="topbar" id="topbar">
+      <div class="topbar-title" id="pageHead">
+        <div class="crumbs"><span id="crumbGroup">设备</span><svg class="i"><use href="#i-chevron"/></svg><span id="crumbPage">连接</span></div>
+        <div class="title-row">
+          <h1 id="pageTitle">连接</h1>
+          <span class="badge" id="pageRisk" data-risk="RISKY">高风险</span>
+        </div>
+        <p class="subtitle" id="pageSubtitle"></p>
+      </div>
+
+      <div class="topbar-tools">
+        <span class="chip-mock" id="mockChip" hidden title="无 pywebview 宿主——显示确定性模拟数据">模拟</span>
+        <div class="pills" role="group" aria-label="链路状态">
+          <span class="pill" id="pill-usb" data-on="false"><span class="dot" data-on="false"></span>USB</span>
+          <span class="pill" id="pill-root" data-on="false"><span class="dot" data-on="false"></span>ROOT</span>
+          <span class="pill" id="pill-adb" data-on="false"><span class="dot" data-on="false"></span>ADB</span>
+        </div>
+        <button class="search-btn" id="openPalette" aria-label="打开命令面板（Ctrl+K）">
+          <svg class="i"><use href="#i-search"/></svg><span>搜索或执行…</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="refreshBtn" data-busy-key="status" aria-label="刷新状态（Ctrl+R）" title="刷新状态（Ctrl+R）">
+          <svg class="i"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ============ Connection ============ -->
+      <section class="page" id="page-connection" aria-labelledby="pageTitle">
+        <div class="grid cols-3 stagger">
+          <article class="card lift stat" id="stat-usb" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-usb"/></svg></span>
+              <span class="label">USB 设备</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:132px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:180px"></span></div>
+          </article>
+          <article class="card lift stat" id="stat-root" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-root"/></svg></span>
+              <span class="label">Root 终端</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:96px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:160px"></span></div>
+          </article>
+          <article class="card lift stat" id="stat-adb" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-bug"/></svg></span>
+              <span class="label">ADB</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:110px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:150px"></span></div>
+          </article>
+        </div>
+
+        <article class="card setup-card" id="setupCheck">
+          <header class="card-head">
+            <div>
+              <div class="label">开始之前</div>
+              <h2 class="card-title">环境检查</h2>
+            </div>
+            <span class="badge" data-tone="accent" id="setupBadge">检查</span>
+          </header>
+          <dl class="kv" id="setupRows">
+            <div class="kv-row"><dt>固件</dt><dd>等待状态…</dd></div>
+          </dl>
+          <p class="hint" id="setupNote">仅在固件 <strong>0900</strong> 上测试；1300 为实验性。
+            开启 Root 前请完全关闭 DJI Assistant 2，并以管理员身份运行 N3 ROOT。</p>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-warn" id="setupAdmin" type="button" hidden>以管理员身份重新启动</button>
+            <button class="btn btn-sm" id="setupCloseDji" type="button" hidden>关闭 DJI Assistant 2</button>
+          </div>
+        </article>
+
+        <div class="grid conn-mid section stagger">
+          <article class="card device">
+            <header class="card-head">
+              <div class="device-id">
+                <span class="device-art"><svg class="i"><use href="#i-goggles"/></svg></span>
+                <div class="min0">
+                  <div class="label">设备</div>
+                  <h2 class="device-name" id="devName">DJI 眼镜 N3</h2>
+                  <div class="device-serial mono" id="devSerial"><span class="skeleton" style="--w:120px"></span></div>
+                </div>
+              </div>
+              <span class="badge" data-tone="accent" id="devVersion">v—</span>
+            </header>
+            <div class="metrics">
+              <div class="metric"><div class="label">链路连接</div><div class="metric-value"><span id="mLinks">0</span><small>/3</small></div></div>
+              <div class="metric"><div class="label">UI 进程</div><div class="metric-value"><span id="mPid">—</span></div></div>
+              <div class="metric"><div class="label">已装 Mods</div><div class="metric-value"><span id="mMods">—</span></div></div>
+            </div>
+            <dl class="kv" id="devKv">
+              <div class="kv-row"><dt><span class="skeleton" style="--w:70px"></span></dt><dd><span class="skeleton" style="--w:60px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:60px"></span></dt><dd><span class="skeleton" style="--w:50px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:80px"></span></dt><dd><span class="skeleton" style="--w:56px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:64px"></span></dt><dd><span class="skeleton" style="--w:70px"></span></dd></div>
+            </dl>
+          </article>
+
+          <article class="card checklist">
+            <header class="card-head">
+              <div>
+                <div class="label">首次运行</div>
+                <h2 class="card-title">设置清单</h2>
+              </div>
+              <span class="step-count mono" id="stepCount">0/4</span>
+            </header>
+            <div class="progress" aria-hidden="true"><span id="stepBar"></span></div>
+            <ol class="steps" id="steps">
+              <li class="step" data-step="usb">
+                <span class="step-mark">1</span>
+                <div class="min0"><div class="step-title">连接 USB</div><div class="step-hint">用 USB-C 数据线连接眼镜。</div></div>
+              </li>
+              <li class="step" data-step="root">
+                <span class="step-mark">2</span>
+                <div class="min0"><div class="step-title">开启 Root</div><div class="step-hint">打开 uid 0 终端。</div></div>
+                <button class="btn btn-sm btn-danger" data-action="start_root">开始</button>
+              </li>
+              <li class="step" data-step="adb">
+                <span class="step-mark">3</span>
+                <div class="min0"><div class="step-title">启用 ADB</div><div class="step-hint">设备会重新枚举一次。</div></div>
+                <button class="btn btn-sm btn-warn" data-action="enable_adb">启用</button>
+              </li>
+              <li class="step" data-step="live">
+                <span class="step-mark">4</span>
+                <div class="min0"><div class="step-title">打开 E420Z</div><div class="step-hint">镜像眼镜画面。</div></div>
+                <button class="btn btn-sm" data-go="live">打开</button>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>操作</h2>
+            <p>每个操作都带安全等级。实验性和高风险操作执行前会先确认。</p>
+          </div>
+        </div>
+        <div class="grid actions-grid stagger" id="actionsGrid"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>安全图例</h2>
+            <p>所有页面、按钮和确认框都使用同样的三级。</p>
+          </div>
+        </div>
+        <div class="grid cols-3 stagger" data-safety-key="cards"></div>
+      </section>
+
+      <!-- ============ E420Z ============ -->
+      <section class="page" id="page-live" aria-labelledby="pageTitle">
+        <div class="grid live-layout stagger">
+          <div class="card stage-card">
+            <div class="stage" id="stage" data-state="idle">
+              <div class="stage-frames">
+                <img class="stage-frame is-front" alt="眼镜实时画面">
+                <img class="stage-frame" alt="">
+              </div>
+              <div class="stage-empty">
+                <div class="stage-empty-inner">
+                  <span class="empty-icon"><svg class="i"><use href="#i-goggles"/></svg></span>
+                  <h3 id="stageTitle">实时预览已关闭</h3>
+                  <p id="stageText">开始实时以镜像眼镜画面。</p>
+                </div>
+              </div>
+              <div class="stage-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="hud">
+                <span class="chip chip-live" id="chipLive" data-on="false"><span class="dot" data-on="false"></span><span>关闭</span></span>
+                <span class="chip" id="chipRes">—</span>
+                <span class="chip" id="chipFps">— fps</span>
+                <span class="chip hud-end" id="chipFrames">0 帧</span>
+              </div>
+            </div>
+            <div class="stage-note">
+              <svg class="i"><use href="#i-info"/></svg>
+              <span>开始实时会重启眼镜 UI——头显屏幕会黑几秒。画面帧通过 USB 拉取，永远不会离开本机。</span>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">串流</div><h2 class="card-title">实时控制</h2></div>
+                <span class="badge" data-risk="EXPERIMENTAL">实验性</span>
+              </header>
+              <div class="field-label">分辨率</div>
+              <div class="scale-grid" id="scaleGrid" role="radiogroup" aria-label="实时分辨率"></div>
+              <div class="btn-row">
+                <button class="btn btn-primary grow" id="liveStart" data-busy-key="live_start"><svg class="i"><use href="#i-play"/></svg>开始实时</button>
+                <button class="btn" id="liveStop" data-busy-key="live_stop" disabled><svg class="i"><use href="#i-stop"/></svg>停止</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">捕获</div><h2 class="card-title">截图</h2></div>
+                <span class="badge" data-risk="SAFE">安全</span>
+              </header>
+              <button class="shot" id="shotThumb" disabled aria-label="打开最近截图">
+                <img id="shotImg" alt="" hidden>
+                <span class="shot-empty" id="shotEmpty"><svg class="i"><use href="#i-image"/></svg>暂无截图</span>
+              </button>
+              <div class="shot-meta mono" id="shotMeta">捕获文件保存在眼镜上。</div>
+              <button class="btn grow full" id="shotBtn" data-busy-key="capture_screen"><svg class="i"><use href="#i-camera"/></svg>截取屏幕</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Sparrow2 ============ -->
+      <section class="page" id="page-sparrow" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info">
+            <span class="banner-icon"><svg class="i"><use href="#i-lock"/></svg></span>
+            <div>
+              <h3>只读射频检查 <span class="badge" data-tone="accent">只读</span></h3>
+              <p>Sparrow2 是眼镜的射频子系统。本页读取报告和工具清单，并可转储 S2 已通过自身 USB 链路发送的编码实时画面。没有发射、没有干扰、没有 IQ/ADC 访问——后端根本不暴露这些能力。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid cols-3 stagger">
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-radio"/></svg></span>
+            <h3>射频报告</h3>
+            <p>以结构化数据呈现链路状态、固件与能力标志。</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_report" data-busy-key="sparrow_report"><svg class="i"><use href="#i-play"/></svg>运行报告</button>
+          </article>
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-cpu"/></svg></span>
+            <h3>工具清单</h3>
+            <p>眼镜上存在的射频二进制和设备节点。</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_tools" data-busy-key="sparrow_tools"><svg class="i"><use href="#i-list"/></svg>工具清单</button>
+          </article>
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-terminal"/></svg></span>
+            <h3>控制台帮助</h3>
+            <p>Sparrow2 控制台接受的只读命令。</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_console" data-busy-key="sparrow_console"><svg class="i"><use href="#i-info"/></svg>显示帮助</button>
+          </article>
+        </div>
+
+        <article class="card s2-card stagger" data-risk="EXPERIMENTAL">
+          <header class="card-head">
+            <div class="min0">
+              <div class="label">接收端捕获</div>
+              <h2 class="card-title">S2 视频（H.265）</h2>
+            </div>
+            <span class="badge" data-risk="EXPERIMENTAL">实验性</span>
+          </header>
+          <p class="hint">
+            把 S2 已经在 USB bulk 端点上发出去的编码实况流原样抓下来（主屏 <code>0x84</code> 1920×1080，副屏 <code>0x81</code> 640×360）。
+            只接收：从不发起链路、不改路由视频流，也不会写到 <code>/data/local/tmp/s2cap</code> 之外。解码在 PC 上完成。
+          </p>
+          <p class="hint s2-blocked">
+            <strong>此版本不支持。</strong> 厂商的编码捕获通路需要一份只读系统配置（或一次 flash dump），两者都超出本项目的安全准则。要看解码后的画面，请用 E420Z 屏幕镜像或 Goggles Stream。探测功能仍然可用。
+          </p>
+          <div class="s2-controls">
+            <label class="s2-field">
+              <span>串流</span>
+              <select id="s2Iface">
+                <option value="主屏">主屏 · 1920×1080</option>
+                <option value="副屏">副屏 · 640×360</option>
+                <option value="无">自动（无 -p）</option>
+              </select>
+            </label>
+            <label class="s2-field">
+              <span>秒</span>
+              <select id="s2Seconds">
+                <option value="4">4</option>
+                <option value="8" selected>8</option>
+                <option value="15">15</option>
+              </select>
+            </label>
+            <div class="s2-actions">
+              <button class="btn btn-sm" data-s2="probe"><svg class="i"><use href="#i-info"/></svg>探测</button>
+              <button class="btn btn-sm btn-primary" data-s2="capture"><svg class="i"><use href="#i-camera"/></svg>捕获</button>
+              <button class="btn btn-sm" data-s2="pull"><svg class="i"><use href="#i-arrow-down"/></svg>拉取</button>
+              <button class="btn btn-sm btn-danger" data-s2="stop"><svg class="i"><use href="#i-stop"/></svg>停止</button>
+            </div>
+          </div>
+          <div class="s2-files" id="s2Files" hidden></div>
+          <p class="hint s2-note">
+            此版本的构建没有配置链路启停（<code>006E0001</code>/<code>006E0000</code>）——
+            <code>wlm_cfg.json</code> 里的 <code>start_cmd</code> 与 <code>finish_cmd</code> 数组都是空的。
+          </p>
+        </article>
+
+        <div class="grid sparrow-bottom section stagger">
+          <article class="card">
+            <header class="card-head">
+              <div class="min0"><div class="label">输出</div><h2 class="card-title" id="sparrowSource">尚未加载</h2></div>
+              <button class="icon-btn" id="sparrowCopy" aria-label="复制输出" title="复制输出"><svg class="i"><use href="#i-copy"/></svg></button>
+            </header>
+            <pre class="console sparrow-out" id="sparrowOut">运行报告、工具清单或控制台帮助后，输出会显示在这里。</pre>
+          </article>
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">参考</div><h2 class="card-title">文档</h2></div>
+            </header>
+            <p class="hint">随应用目录提供。路径相对于项目根目录。</p>
+            <ul class="doc-list">
+              <li>
+                <span class="doc-icon"><svg class="i"><use href="#i-file"/></svg></span>
+                <div class="min0"><button class="doc-link mono" data-doc="docs/SPARROW2.md">docs/SPARROW2.md</button><div class="hint">子系统概览与只读接口</div></div>
+                <button class="icon-btn sm" data-copy="docs/SPARROW2.md" aria-label="复制路径 docs/SPARROW2.md"><svg class="i"><use href="#i-copy"/></svg></button>
+              </li>
+              <li>
+                <span class="doc-icon"><svg class="i"><use href="#i-file"/></svg></span>
+                <div class="min0"><button class="doc-link mono" data-doc="docs/SPARROW2-EVIDENCE.md">docs/SPARROW2-EVIDENCE.md</button><div class="hint">捕获的证据与发现</div></div>
+                <button class="icon-btn sm" data-copy="docs/SPARROW2-EVIDENCE.md" aria-label="复制路径 docs/SPARROW2-EVIDENCE.md"><svg class="i"><use href="#i-copy"/></svg></button>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PC -> Goggles ============ -->
+      <section class="page" id="page-pcstream" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info">
+            <span class="banner-icon"><svg class="i"><use href="#i-monitor"/></svg></span>
+            <div>
+              <h3>PC → 眼镜 · 1080p60 硬件隧道 <span class="badge" data-risk="EXPERIMENTAL">实验性</span></h3>
+              <p>NVENC → USB TCP 5572 → <code>vc8000d</code> → <code>extra_blending</code>。无 JPEG，无 <code>fb_receiver</code>，无额外拷贝。实测 <b>60.0 fps</b>、1080p。请先给 O4 天空端断电：它共享显示 sink，并且可能锁住 D-Log M 色彩模式。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger">
+          <article class="card pcstream-status">
+            <header class="pcstream-hero">
+              <div class="pcstream-state">
+                <div class="label">隧道</div>
+                <span class="pcstream-pill" id="pcPill" data-on="false" role="status" aria-live="polite">
+                  <span class="dot" data-on="false"></span><span id="pcPillText">空闲</span>
+                </span>
+              </div>
+              <div class="pcstream-actions">
+                <button class="btn btn-sm btn-ghost" id="pcRefresh" title="刷新状态"><svg class="i"><use href="#i-refresh"/></svg>刷新</button>
+                <div class="pcstream-toggle">
+                  <button class="btn btn-primary" id="pcStart" data-busy-key="pc_start"><svg class="i"><use href="#i-play"/></svg>开启隧道</button>
+                  <button class="btn btn-danger" id="pcStop" data-busy-key="pc_stop" disabled><svg class="i"><use href="#i-stop"/></svg>关闭隧道</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="pcstream-metrics">
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top">
+                  <span class="label">帧率</span>
+                  <span class="pcstream-legend"><i></i>目标 60</span>
+                </div>
+                <div class="pcstream-value"><span id="pcFps">0</span><small>fps</small></div>
+                <svg class="pcstream-spark" id="pcSparkFps" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+                  <line class="pcstream-spark-target" x1="0" x2="120" y1="-10" y2="-10" vector-effect="non-scaling-stroke"/>
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top"><span class="label">吞吐</span></div>
+                <div class="pcstream-value"><span id="pcKbps">0</span><small>Mb/s</small></div>
+                <svg class="pcstream-spark" id="pcSparkKbps" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-quiet">
+                <div class="pcstream-metric-top"><span class="label">帧数</span></div>
+                <div class="pcstream-value"><span id="pcFrames">0</span></div>
+                <p class="pcstream-metric-note">本次会话已发送</p>
+              </div>
+            </div>
+
+            <p class="hint pcstream-hint" id="pcHint">空闲。先在「连接」页开启 Root 终端，再按「开启隧道」。</p>
+          </article>
+
+          <article class="card pcstream-strip">
+            <h2 class="pcstream-strip-title"><span class="label">设置</span></h2>
+            <div class="pcstream-ctls">
+              <label class="pcstream-ctl">
+                <span>编码</span>
+                <select class="select" id="pcCodecSel">
+                  <option value="h264">H.264 · 已验证 1080p60</option>
+                  <option value="h265">H.265 · 更省带宽</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl">
+                <span>码率</span>
+                <select class="select" id="pcBitrateSel">
+                  <option value="20000000">20 Mbps</option>
+                  <option value="30000000" selected>30 Mbps</option>
+                  <option value="40000000">40 Mbps</option>
+                  <option value="50000000">50 Mbps</option>
+                  <option value="60000000">60 Mbps</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>光标</span>
+                <input type="checkbox" id="pcCursor" checked>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>自动 1080p</span>
+                <input type="checkbox" id="pcAutoDisplay" checked>
+              </label>
+            </div>
+            <p class="pcstream-tip">H.264 是默认项。H.265 已在 60 fps / 约 20 Mbps 下测试。请先给 O4 断电。</p>
+            <button class="btn btn-sm" id="pcSave"><svg class="i"><use href="#i-check"/></svg>保存</button>
+          </article>
+        </div>
+
+        <div class="stagger">
+          <article class="card pvg-flow-card">
+            <div class="label">隧道</div>
+            <div class="pvg-flow">
+              <span class="pvg-node">NVENC</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">USB · 192.168.60.2:5572</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">vc8000d</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node is-accent">extra_blending</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">面板 · 60 Hz</span>
+            </div>
+          </article>
+
+          <article class="card pvg-display-card">
+            <div class="label">PC 画面</div>
+            <div class="pvg-display-row">
+              <span id="pcDisplayMode" class="pvg-mode">—</span>
+              <button class="btn btn-sm btn-ghost" id="pcDisplaySwitch">切换到 1080p</button>
+              <button class="btn btn-sm btn-ghost" id="pcDisplayRestore">恢复</button>
+            </div>
+            <p class="pcstream-tip">自动模式在开始前切换，停止时恢复。手动更改前请先关闭隧道。</p>
+          </article>
+        </div>
+
+        <div class="grid pcstream-bottom stagger">
+          <article class="card pcstream-encode">
+            <header class="card-head">
+              <div class="min0"><div class="label">串流</div><h2 class="card-title">发送端统计</h2></div>
+            </header>
+            <dl class="pcstream-kv">
+              <div><dt>分辨率</dt><dd id="pcSize">—</dd></div>
+              <div><dt>编码</dt><dd id="pcCodec">—</dd></div>
+              <div><dt>目标码率</dt><dd id="pcTargetRate">—</dd></div>
+              <div><dt>实际码率</dt><dd id="pcActualRate">—</dd></div>
+              <div><dt>帧率</dt><dd id="pcFpsStat">—</dd></div>
+              <div><dt>已发送帧</dt><dd id="pcFramesStat">—</dd></div>
+              <div><dt>NVENC 编码</dt><dd id="pcEncode">—</dd></div>
+              <div><dt>丢帧</dt><dd id="pcDrops">0</dd></div>
+            </dl>
+          </article>
+
+          <article class="card pcstream-receiver">
+            <header class="card-head">
+              <div class="min0"><div class="label">设备</div><h2 class="card-title">硬件隧道</h2></div>
+            </header>
+            <dl class="pcstream-facts">
+              <div><dt>解码器</dt><dd>avc.vc8000d</dd></div>
+              <div><dt>隧道</dt><dd id="pcTunnel">—</dd></div>
+              <div><dt>设备帧</dt><dd id="pcDeviceFrames">—</dd></div>
+              <div><dt>输入返回</dt><dd id="pcInputEmpty">—</dd></div>
+              <div><dt>UI pid</dt><dd id="pcUi">—</dd></div>
+            </dl>
+            <pre class="console pcstream-log" id="pcLog">开启隧道后这里会显示设备状态。</pre>
+          </article>
+        </div>
+
+        <script>
+          (function () {
+            var W = 120, H = 32, N = 30, TARGET = 60;
+            function yOf(v, max) { return (H - 2 - (Math.max(0, v) / max) * (H - 5)).toFixed(1); }
+            function draw(id, samples, floor) {
+              var svg = document.getElementById(id);
+              if (!svg) return 0;
+              var line = svg.querySelector(".pcstream-spark-line"), area = svg.querySelector(".pcstream-spark-area");
+              var pts = (samples || []).slice(-N).map(Number).filter(isFinite);
+              if (pts.length < 2) { line.setAttribute("d", ""); area.setAttribute("d", ""); return 0; }
+              var max = Math.max(floor || 0, Math.max.apply(null, pts)) * 1.12 || 1;
+              var step = pts.length > 1 ? W / (pts.length - 1) : W, x0 = 0;
+              var d = pts.map(function (v, i) { return (i ? "L" : "M") + (x0 + i * step).toFixed(1) + " " + yOf(v, max); }).join("");
+              line.setAttribute("d", d);
+              area.setAttribute("d", d + "L" + W + " " + H + "L" + x0.toFixed(1) + " " + H + "Z");
+              return max;
+            }
+            window.pcSparkline = function (samples, kind) {
+              if (samples && !Array.isArray(samples)) {
+                if (samples.kbps) window.pcSparkline(samples.kbps, "kbps");
+                if (samples.fps) window.pcSparkline(samples.fps, "fps");
+                return;
+              }
+              if (kind === "kbps") { draw("pcSparkKbps", samples, 0); return; }
+              var max = draw("pcSparkFps", samples, TARGET);
+              var t = document.querySelector("#pcSparkFps .pcstream-spark-target");
+              var y = max && TARGET ? yOf(TARGET, max) : -10;
+              if (t) { t.setAttribute("y1", y); t.setAttribute("y2", y); }
+            };
+          })();
+        </script>
+      </section>
+
+      <!-- ============ Goggles Stream ============ -->
+      <!-- Insert immediately after the #page-pcstream section. Driven by goggles-stream.js (window.GogglesStream). -->
+      <section class="page gs-page" id="page-gstream" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info gs-banner">
+            <span class="banner-icon"><svg class="i"><use href="#i-goggles"/></svg></span>
+            <div class="min0">
+              <h3>Goggles encoder → this PC <span class="badge" data-risk="EXPERIMENTAL">实验性</span><span class="badge" data-tone="accent">只读</span></h3>
+              <p>第二个 <code>vc8000e</code> 编码器由 LCDC 回写经 MDC 读取器供数，把厂商管线的 10 Mbps 上限抬到 60 Mbps 目标。PC 端用 NVENC 归一成干净 60 fps（拷贝兜底）并封装 fMP4。本页只读取该流，绝不改动眼镜上的任何东西。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger">
+          <!-- Hero: state, one-line session summary, transport controls -->
+          <article class="card gs-hero" id="gsHero" data-state="idle">
+            <div class="gs-hero-state">
+              <div class="label">串流</div>
+              <div class="gs-hero-row">
+                <span class="gs-pill" id="gsPill" data-state="idle" role="status" aria-live="polite">
+                  <span class="gs-pill-dot" aria-hidden="true"></span><span id="gsPillText">空闲</span>
+                </span>
+                <span class="gs-hero-meta mono" id="gsHeroMeta">无活动会话</span>
+              </div>
+            </div>
+            <div class="gs-hero-actions">
+              <span class="badge" data-risk="EXPERIMENTAL">实验性</span>
+              <button class="btn btn-sm btn-ghost" id="gsRefresh" type="button" title="刷新串流信息"><svg class="i"><use href="#i-refresh"/></svg><span>刷新</span></button>
+              <label class="gs-rate" title="眼镜编码目标码率">
+                <span>码率</span>
+                <select id="gsBitrate" aria-label="眼镜码率">
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="40" selected>40</option>
+                  <option value="60">60</option>
+                </select>
+                <span>Mbps</span>
+              </label>
+              <button class="btn btn-sm btn-ghost" id="gsRec" type="button" title="保存眼镜原始 H.264（原始画质）"><span>录制原始</span></button>
+              <button class="btn btn-sm gs-fs-btn" id="gsFsBtn" type="button" data-fs="off" aria-pressed="false" title="Fullscreen (F or double-click the video)">
+                <span class="gs-glyph gs-fs-enter" aria-hidden="true">⛶</span><svg class="i gs-fs-exit" aria-hidden="true"><use href="#i-x"/></svg><span id="gsFsLabel">全屏</span>
+              </button>
+              <span class="gs-divider" aria-hidden="true"></span>
+              <button class="btn btn-danger" id="gsStop" type="button" disabled><svg class="i"><use href="#i-stop"/></svg><span>停止串流</span></button>
+              <button class="btn btn-primary" id="gsStart" type="button"><svg class="i"><use href="#i-play"/></svg><span>开始串流</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid gs-layout stagger">
+          <!-- Stage: 16:9 video with HUD and state overlays -->
+          <div class="card gs-stage-card">
+            <div class="gs-stage" id="gsStage" data-state="idle" data-video="none" data-mock="false" tabindex="0" aria-label="Goggles video. Double-click or press F for fullscreen.">
+              <video class="gs-video" id="gsVideo" muted autoplay playsinline disablepictureinpicture disableremoteplayback aria-label="眼镜实时视频"></video>
+
+              <!-- Mock placeholder: only shown in browser preview -->
+              <div class="gs-mock" aria-hidden="true">
+                <div class="gs-mock-grid"></div>
+                <div class="gs-mock-horizon"></div>
+                <div class="gs-mock-reticle"><span></span></div>
+                <div class="gs-mock-sweep"></div>
+                <div class="gs-mock-tag mono">模拟信号 · 1920×1080 · H.264 High</div>
+              </div>
+
+              <div class="gs-overlay" id="gsOverlay">
+                <div class="gs-overlay-inner">
+                  <span class="empty-icon gs-overlay-icon"><svg class="i"><use id="gsOverlayIcon" href="#i-goggles"/></svg></span>
+                  <h3 id="gsOverlayTitle">串流已关闭</h3>
+                  <p id="gsOverlayText">按「开始串流」观看眼镜编码器输出。</p>
+                </div>
+              </div>
+
+              <button class="gs-play" id="gsPlay" type="button" hidden>
+                <span class="gs-play-icon"><svg class="i"><use href="#i-play"/></svg></span>
+                <span>点击播放</span>
+              </button>
+
+              <div class="gs-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+              <div class="gs-hud gs-hud-top">
+                <span class="chip gs-chip-live" id="gsChipLive"><span class="gs-pill-dot" aria-hidden="true"></span><span id="gsChipLiveText">关闭</span></span>
+                <span class="chip" id="gsChipRes">—</span>
+                <span class="chip" id="gsChipFps">— fps</span>
+                <span class="chip gs-hud-end gs-tc" id="gsChipTc" title="时间码由帧数推导">TC --:--:--:--</span>
+              </div>
+              <div class="gs-hud gs-hud-bottom">
+                <span class="chip" id="gsChipRate">— Mb/s</span>
+                <span class="chip gs-chip-mock" id="gsChipMock" hidden>模拟</span>
+                <button class="icon-btn sm gs-hud-end gs-stage-fs" id="gsStageFs" type="button" aria-label="切换全屏" title="全屏（F）"><span class="gs-glyph" aria-hidden="true">⛶</span></button>
+              </div>
+            </div>
+
+            <div class="gs-statusline">
+              <svg class="i"><use id="gsStatusIcon" href="#i-info"/></svg>
+              <span class="gs-status-text" id="gsStatus">空闲。按「开始串流」，然后双击视频或按 F 全屏。</span>
+              <span class="gs-url mono" id="gsUrl" title="串流地址">—</span>
+            </div>
+          </div>
+
+          <!-- Telemetry rail -->
+          <aside class="gs-rail" aria-label="串流遥测">
+            <div class="gs-note" id="gsNote" data-tone="risky" hidden>
+              <svg class="i"><use href="#i-alert"/></svg>
+              <div class="min0">
+                <div class="gs-note-title" id="gsNoteTitle">串流错误</div>
+                <p class="hint" id="gsNoteText"></p>
+              </div>
+            </div>
+
+            <article class="card gs-card">
+              <header class="gs-card-head">
+                <span class="label">串流</span>
+                <span class="gs-card-aside mono" id="gsSparkLabel">bitrate · 60 s</span>
+              </header>
+              <div class="gs-lead">
+                <div class="gs-lead-cell">
+                  <div class="gs-lead-value"><span id="gsFps">—</span><small>fps</small></div>
+                </div>
+                <div class="gs-lead-cell">
+                  <div class="gs-lead-value"><span id="gsRate">—</span><small>Mb/s</small></div>
+                </div>
+              </div>
+              <svg class="gs-spark" id="gsSpark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                <path class="gs-spark-area" d=""/>
+                <path class="gs-spark-line" d="" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <dl class="gs-kv">
+                <div><dt>分辨率</dt><dd id="gsRes">—</dd></div>
+                <div><dt>帧数</dt><dd id="gsFrames">—</dd></div>
+                <div><dt>丢帧</dt><dd id="gsDropped">—</dd></div>
+                <div><dt>延迟</dt><dd id="gsLatency">—</dd></div>
+                <div><dt>会话</dt><dd id="gsBytes">—</dd></div>
+              </dl>
+            </article>
+
+            <article class="card gs-card">
+              <header class="gs-card-head"><span class="label">Link</span></header>
+              <dl class="gs-kv">
+                <div><dt>传输</dt><dd>USB · 192.168.60.2:5573</dd></div>
+                <div><dt>编码器</dt><dd>vc8000e · H.264 High</dd></div>
+                <div><dt>编码</dt><dd>avc1.640034 · L5.2</dd></div>
+                <div><dt>模式</dt><dd>copy（不转码）</dd></div>
+                <div><dt>封装器</dt><dd id="gsFfmpeg">—</dd></div>
+                <div><dt>播放器</dt><dd id="gsPlayer">—</dd></div>
+              </dl>
+            </article>
+
+            <article class="card gs-card">
+              <header class="gs-card-head"><span class="label">设备</span></header>
+              <dl class="gs-kv">
+                <div><dt>读取器 Mod</dt><dd id="gsMod">—</dd></div>
+                <div><dt>填充</dt><dd id="gsFills">—</dd></div>
+                <div><dt>已发送</dt><dd id="gsSent">—</dd></div>
+                <div><dt>读取器丢帧</dt><dd id="gsDrops">—</dd></div>
+                <div><dt>管线属性</dt><dd id="gsProps">—</dd></div>
+              </dl>
+              <p class="hint gs-card-foot">填充是 MDC 读取器取到的编码器缓冲；已发送是经 TCP 转发的部分。</p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Root Shell ============ -->
+      <section class="page" id="page-shell" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-risky">
+            <span class="banner-icon"><svg class="i"><use href="#i-alert"/></svg></span>
+            <div>
+              <h3>命令以 uid 0 运行 <span class="badge" data-risk="RISKY">高风险</span></h3>
+              <p>后端会拦截对 <code>/system</code> 的写入、dm-verity 变更、分区与 bootloader 操作。其余命令按原样执行——按「运行」之前请先读一遍。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid shell-layout stagger">
+          <article class="card terminal">
+            <div class="term-bar">
+              <span class="dot" id="shellDot" data-on="false"></span>
+              <span class="mono term-host">root@n3 <span class="muted">· uid 0</span></span>
+              <span class="spacer"></span>
+              <button class="icon-btn sm" id="shellCopy" aria-label="复制终端输出" title="复制输出"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button class="icon-btn sm" id="shellClear" aria-label="清空终端输出" title="清空输出"><svg class="i"><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="console term-out" id="shellOut" role="log" aria-live="polite" aria-label="终端输出"></div>
+            <form class="term-input" id="shellForm" autocomplete="off">
+              <span class="prompt" aria-hidden="true">#</span>
+              <label class="sr-only" for="shellInput">Command</label>
+              <input id="shellInput" type="text" spellcheck="false" placeholder="Type a command  ·  ↑ ↓ history">
+              <button type="submit" class="btn btn-sm btn-danger" data-busy-key="run_shell"><svg class="i"><use href="#i-play"/></svg>运行</button>
+            </form>
+          </article>
+
+          <aside class="side-stack">
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">只读</div><h2 class="card-title">快捷命令</h2></div>
+              </header>
+              <p class="hint">插入到输入框。按「运行」之前不会执行任何命令。</p>
+              <div class="quick-list" id="quickList"></div>
+            </div>
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">本次会话</div><h2 class="card-title">历史</h2></div>
+                <svg class="i muted"><use href="#i-history"/></svg>
+              </header>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Mods & UI ============ -->
+      <section class="page" id="page-mods" aria-labelledby="pageTitle">
+        <div class="toolbar">
+          <span class="muted" id="modsSummary">加载 Mods…</span>
+          <button class="btn btn-sm" id="modsRefresh" data-busy-key="mods_list"><svg class="i"><use href="#i-refresh"/></svg>刷新</button>
+        </div>
+        <div class="grid mods-grid stagger" id="modsGrid"></div>
+        <div class="empty" id="modsEmpty" hidden>
+          <span class="empty-icon"><svg class="i"><use href="#i-layers"/></svg></span>
+          <h3 id="modsEmptyTitle">未找到 Mods</h3>
+          <p id="modsEmptyText">后端返回的 Mod 列表为空。请连接眼镜后刷新。</p>
+          <button class="btn btn-sm" data-busy-key="mods_list" id="modsEmptyRefresh"><svg class="i"><use href="#i-refresh"/></svg>刷新</button>
+        </div>
+      </section>
+
+      <!-- ============ Logs ============ -->
+      <section class="page" id="page-logs" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <article class="card logs-card">
+            <div class="logs-toolbar">
+              <div class="tabs" role="tablist" aria-label="日志来源" id="logTabs">
+                <button class="tab" role="tab" data-log="natartos" aria-selected="true">NATARTOS</button>
+                <button class="tab" role="tab" data-log="n3mods" aria-selected="false" tabindex="-1">N3MODS</button>
+                <button class="tab" role="tab" data-log="ui" aria-selected="false" tabindex="-1">UI</button>
+                <button class="tab" role="tab" data-log="capture" aria-selected="false" tabindex="-1">CAPTURE</button>
+                <button class="tab" role="tab" data-log="web" aria-selected="false" tabindex="-1">WEB</button>
+              </div>
+              <label class="field">
+                <svg class="i"><use href="#i-filter"/></svg>
+                <span class="sr-only">过滤行</span>
+                <input id="logFilter" type="search" placeholder="过滤行" spellcheck="false">
+              </label>
+              <button class="btn btn-sm toggle" id="autoScroll" aria-pressed="true"><svg class="i"><use href="#i-arrow-down"/></svg>自动滚动</button>
+              <button class="icon-btn" id="logCopy" aria-label="复制可见行" title="复制可见行"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button class="icon-btn" id="logClear" aria-label="清空视图（仅客户端）" title="清空视图（仅客户端）"><svg class="i"><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="logs-stage">
+              <div class="console logs-console" id="logOut" role="log" aria-label="日志输出"></div>
+              <div class="empty logs-empty" id="logEmpty" hidden>
+                <span class="empty-icon"><svg class="i"><use href="#i-list"/></svg></span>
+                <h3 id="logEmptyTitle">暂无日志输出</h3>
+                <p id="logEmptyText">后端一上报，日志就会出现在这里。</p>
+              </div>
+            </div>
+            <div class="logs-meta">
+              <span class="live-tag"><span class="dot" id="logDot" data-on="false"></span>自动刷新 · 3 秒</span>
+              <span class="mono" id="logCount">0 行</span>
+              <span class="spacer"></span>
+              <span id="logUpdated">尚未更新</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Settings ============ -->
+      <section class="page" id="page-settings" aria-labelledby="pageTitle">
+        <div class="grid settings-grid stagger">
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">界面</div><h2 class="card-title">偏好</h2></div>
+              <span class="badge" data-risk="SAFE">安全</span>
+            </header>
+            <div class="pref">
+              <div><div class="pref-title">强调色</div><div class="hint">整个控制台的强调色。</div></div>
+              <div class="swatches" id="accentGroup" role="radiogroup" aria-label="强调色">
+                <button class="swatch" role="radio" data-accent="purple" style="--sw:#B44BFF" aria-label="紫色" title="紫色"></button>
+                <button class="swatch" role="radio" data-accent="cyan" style="--sw:#22D3EE" aria-label="青色" title="青色"></button>
+                <button class="swatch" role="radio" data-accent="amber" style="--sw:#F59E0B" aria-label="琥珀色" title="琥珀色"></button>
+                <button class="swatch" role="radio" data-accent="rose" style="--sw:#FB7185" aria-label="玫红" title="玫红"></button>
+              </div>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">动效</div><div class="hint">转场、计数动画和实时特效。</div></div>
+              <button class="switch" id="motionSwitch" role="switch" aria-checked="true" aria-label="动效"></button>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">密度</div><div class="hint">卡片和控件的间距。</div></div>
+              <div class="segmented" id="densityGroup" role="radiogroup" aria-label="密度">
+                <button role="radio" data-density="comfortable" aria-checked="true">舒适</button>
+                <button role="radio" data-density="compact" aria-checked="false">紧凑</button>
+              </div>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">默认实时缩放</div><div class="hint">在 E420Z 上默认选中。</div></div>
+              <select class="select" id="scaleSelect" aria-label="默认实时缩放"></select>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">Goggles</div><h2 class="card-title">主题</h2></div>
+              <span class="badge" data-risk="EXPERIMENTAL">实验性</span>
+            </header>
+            <p class="hint">应用主题会改写 <code>/vendor</code> 下的界面资源，并重启眼镜的 UI。</p>
+            <div class="theme-list" id="themeList" role="radiogroup" aria-label="眼镜主题">
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-warn" id="themeApply" data-busy-key="apply_theme" disabled><svg class="i"><use href="#i-sparkle"/></svg>应用主题</button>
+              <button class="btn btn-ghost btn-sm" id="themeReload" data-busy-key="themes"><svg class="i"><use href="#i-refresh"/></svg>重新加载</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">参考</div><h2 class="card-title">安全等级</h2></div>
+            </header>
+            <div class="safety-list" data-safety-key="list"></div>
+          </article>
+
+          <article class="card danger-card">
+            <header class="card-head">
+              <div><div class="label">危险</div><h2 class="card-title">硬性限制</h2></div>
+              <span class="badge" data-risk="RISKY">先读这个</span>
+            </header>
+            <ul class="danger-list">
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>绝不要写 <code>/system</code>。</strong> 每次开机都会校验。</span></li>
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>dm-verity 模式 2 会让眼镜变砖</strong>，下次重启即生效。</span></li>
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>N3 没有已知的救砖方法。</strong> 任何一次写入都要当作永久性的。</span></li>
+              <li class="is-ok"><svg class="i"><use href="#i-check"/></svg><span>本应用只写 <code>/vendor</code> 和 <code>/data/local/tmp</code>。</span></li>
+            </ul>
+          </article>
+
+          <article class="card about span-2">
+            <div class="about-main">
+              <div class="about-brand">
+                <span class="brand-mark" aria-hidden="true">N3</span>
+                <div><h2 class="card-title">N3 ROOT</h2><div class="hint">DJI Goggles N3 的本地化控制台</div></div>
+              </div>
+              <dl class="kv about-kv">
+                <div class="kv-row"><dt>后端</dt><dd class="mono" id="aboutBackend">—</dd></div>
+                <div class="kv-row"><dt>Web 界面</dt><dd class="mono">1.1.0</dd></div>
+                <div class="kv-row"><dt>数据来源</dt><dd id="aboutMode">—</dd></div>
+                <div class="kv-row"><dt>测试固件</dt><dd>N3 firmware <strong>0900</strong></dd></div>
+                <div class="kv-row"><dt>运行时</dt><dd>pywebview · WebView2</dd></div>
+              </dl>
+            </div>
+            <div class="about-side">
+              <p class="session-note"><svg class="i"><use href="#i-info"/></svg><span><strong>仅本次会话。</strong> 命令历史、已清空的日志视图和 WEB 日志都只存在内存里，应用关闭后即重置。偏好设置由宿主保存。</span></p>
+              <div class="shortcuts">
+                <div><span><kbd>Ctrl</kbd><kbd>K</kbd></span>命令面板</div>
+                <div><span><kbd>Alt</kbd><kbd>1–7</kbd></span>切换页面</div>
+                <div><span><kbd>Ctrl</kbd><kbd>R</kbd></span>刷新状态</div>
+                <div><span><kbd>Esc</kbd></span>关闭对话框</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ============ Toasts ============ -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ============ Command palette ============ -->
+<div class="overlay palette-overlay" id="paletteOverlay" aria-hidden="true">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="palette-input">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" placeholder="搜索页面和操作…" spellcheck="false" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="结果"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> run</span>
+      <span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <span class="palette-brand"><svg class="i"><use href="#i-command"/></svg>N3 ROOT</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Modal ============ -->
+<div class="overlay modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+    <div class="modal-head">
+      <span class="modal-icon" id="modalIcon"></span>
+      <div class="modal-heading">
+        <span class="badge" id="modalBadge" hidden></span>
+        <h2 id="modalTitle">确认</h2>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">取消</button>
+      <button class="btn modal-confirm" id="modalConfirm">确认</button>
+    </div>
+  </div>
+</div>
+
+<script src="goggles-stream.js"></script>
+<script src="app.js"></script>
+<script src="apple-select.js"></script>
+</body>
+</html>

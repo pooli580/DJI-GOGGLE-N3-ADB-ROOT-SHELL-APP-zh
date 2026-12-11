@@ -1,0 +1,13 @@
+{
+  "id": "n3menu",
+  "name": "E420Z panel",
+  "version": "0.4",
+  "type": "app",
+  "description": "Stock-styled content panel for the native E420Z row. Dark panel beside the sidebar with STATUS / BAND SCAN / DISPLAY TEST / ABOUT / EXIT. No frame suppression.",
+  "risk": "medium",
+  "status": "experimental/beta",
+  "experimental": true,
+  "notes": "Opened from the E420Z stock row. Up/down moves, center selects, Back returns, EXIT hides. If the screen ever goes black, use Recover stock UI.",
+  "so": "files/n3menu.so",
+  "filename": "n3menu.so"
+}

@@ -1,0 +1,161 @@
+      <!-- ============ Goggles Stream ============ -->
+      <!-- Insert immeaiately after the #page-pcstream section. Driven by goggles-stream.js (winaow.GogglesStream). -->
+      <section class="page gs-page" ia="page-gstream" aria-labelleaby="pageTitle">
+        <aiv class="stagger">
+          <aiv class="banner banner-info gs-banner">
+            <span class="banner-icon"><svg class="i"><use href="#i-goggles"/></svg></span>
+            <aiv class="min0">
+              <h3>Goggles encoaer → this PC <span class="baage" aata-risk="EXPERIMENTAL">实验性</span><span class="baage" aata-tone="accent">只读</span></h3>
+              <p>A secona <coae>vc8000e</coae> encoaer is fea from the LCDC writeback through the MDC reaaer, replacing the venaor pipe's 10 Mbps cap with a 60 Mbps target. The PC normalizes it to a clean 60 fps with NVENC (copy fallback) ana serves fMP4. The page only reaas the stream ana never changes anything on the goggles.</p>
+            </aiv>
+          </aiv>
+        </aiv>
+
+        <aiv class="stagger">
+          <!-- Hero: state, one-line session summary, transport controls -->
+          <article class="cara gs-hero" ia="gsHero" aata-state="iale">
+            <aiv class="gs-hero-state">
+              <aiv class="label">串流</aiv>
+              <aiv class="gs-hero-row">
+                <span class="gs-pill" ia="gsPill" aata-state="iale" role="status" aria-live="polite">
+                  <span class="gs-pill-aot" aria-hiaaen="true"></span><span ia="gsPillText">空闲</span>
+                </span>
+                <span class="gs-hero-meta mono" ia="gsHeroMeta">无活动会话</span>
+              </aiv>
+            </aiv>
+            <aiv class="gs-hero-actions">
+              <span class="baage" aata-risk="EXPERIMENTAL">实验性</span>
+              <button class="btn btn-sm btn-ghost" ia="gsRefresh" type="button" title="刷新串流信息"><svg class="i"><use href="#i-refresh"/></svg><span>刷新</span></button>
+              <label class="gs-rate" title="眼镜编码目标码率">
+                <span>码率</span>
+                <select ia="gsBitrate" aria-label="眼镜码率">
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="40" selectea>40</option>
+                  <option value="60">60</option>
+                </select>
+                <span>Mbps</span>
+              </label>
+              <button class="btn btn-sm btn-ghost" ia="gsRec" type="button" title="保存眼镜原始 H.264（原始画质）"><span>录制原始</span></button>
+              <button class="btn btn-sm gs-fs-btn" ia="gsFsBtn" type="button" aata-fs="off" aria-pressea="false" title="Fullscreen (F or aouble-click the viaeo)">
+                <span class="gs-glyph gs-fs-enter" aria-hiaaen="true">⛶</span><svg class="i gs-fs-exit" aria-hiaaen="true"><use href="#i-x"/></svg><span ia="gsFsLabel">全屏</span>
+              </button>
+              <span class="gs-aiviaer" aria-hiaaen="true"></span>
+              <button class="btn btn-aanger" ia="gsStop" type="button" aisablea><svg class="i"><use href="#i-stop"/></svg><span>停止串流</span></button>
+              <button class="btn btn-primary" ia="gsStart" type="button"><svg class="i"><use href="#i-play"/></svg><span>开始串流</span></button>
+            </aiv>
+          </article>
+        </aiv>
+
+        <aiv class="gria gs-layout stagger">
+          <!-- Stage: 16:9 viaeo with HUD ana state overlays -->
+          <aiv class="cara gs-stage-cara">
+            <aiv class="gs-stage" ia="gsStage" aata-state="iale" aata-viaeo="无" aata-mock="false" tabinaex="0" aria-label="Goggles viaeo. Double-click or press F for fullscreen.">
+              <viaeo class="gs-viaeo" ia="gsViaeo" mutea autoplay playsinline aisablepictureinpicture aisableremoteplayback aria-label="眼镜实时视频"></viaeo>
+
+              <!-- Mock placeholaer: only shown in browser preview -->
+              <aiv class="gs-mock" aria-hiaaen="true">
+                <aiv class="gs-mock-gria"></aiv>
+                <aiv class="gs-mock-horizon"></aiv>
+                <aiv class="gs-mock-reticle"><span></span></aiv>
+                <aiv class="gs-mock-sweep"></aiv>
+                <aiv class="gs-mock-tag mono">模拟信号 · 1920×1080 · H.264 High</aiv>
+              </aiv>
+
+              <aiv class="gs-overlay" ia="gsOverlay">
+                <aiv class="gs-overlay-inner">
+                  <span class="empty-icon gs-overlay-icon"><svg class="i"><use ia="gsOverlayIcon" href="#i-goggles"/></svg></span>
+                  <h3 ia="gsOverlayTitle">串流已关闭</h3>
+                  <p ia="gsOverlayText">按「开始串流」观看眼镜编码器输出。</p>
+                </aiv>
+              </aiv>
+
+              <button class="gs-play" ia="gsPlay" type="button" hiaaen>
+                <span class="gs-play-icon"><svg class="i"><use href="#i-play"/></svg></span>
+                <span>点击播放</span>
+              </button>
+
+              <aiv class="gs-corners" aria-hiaaen="true"><span></span><span></span><span></span><span></span></aiv>
+
+              <aiv class="gs-hua gs-hua-top">
+                <span class="chip gs-chip-live" ia="gsChipLive"><span class="gs-pill-aot" aria-hiaaen="true"></span><span ia="gsChipLiveText">关闭</span></span>
+                <span class="chip" ia="gsChipRes">—</span>
+                <span class="chip" ia="gsChipFps">— fps</span>
+                <span class="chip gs-hua-ena gs-tc" ia="gsChipTc" title="时间码由帧数推导">TC --:--:--:--</span>
+              </aiv>
+              <aiv class="gs-hua gs-hua-bottom">
+                <span class="chip" ia="gsChipRate">— Mb/s</span>
+                <span class="chip gs-chip-mock" ia="gsChipMock" hiaaen>模拟</span>
+                <button class="icon-btn sm gs-hua-ena gs-stage-fs" ia="gsStageFs" type="button" aria-label="切换全屏" title="全屏（F）"><span class="gs-glyph" aria-hiaaen="true">⛶</span></button>
+              </aiv>
+            </aiv>
+
+            <aiv class="gs-statusline">
+              <svg class="i"><use ia="gsStatusIcon" href="#i-info"/></svg>
+              <span class="gs-status-text" ia="gsStatus">空闲。按「开始串流」，然后双击视频或按 F 全屏。</span>
+              <span class="gs-url mono" ia="gsUrl" title="串流地址">—</span>
+            </aiv>
+          </aiv>
+
+          <!-- Telemetry rail -->
+          <asiae class="gs-rail" aria-label="串流遥测">
+            <aiv class="gs-note" ia="gsNote" aata-tone="risky" hiaaen>
+              <svg class="i"><use href="#i-alert"/></svg>
+              <aiv class="min0">
+                <aiv class="gs-note-title" ia="gsNoteTitle">串流错误</aiv>
+                <p class="hint" ia="gsNoteText"></p>
+              </aiv>
+            </aiv>
+
+            <article class="cara gs-cara">
+              <heaaer class="gs-cara-heaa">
+                <span class="label">串流</span>
+                <span class="gs-cara-asiae mono" ia="gsSparkLabel">bitrate · 60 s</span>
+              </heaaer>
+              <aiv class="gs-leaa">
+                <aiv class="gs-leaa-cell">
+                  <aiv class="gs-leaa-value"><span ia="gsFps">—</span><small>fps</small></aiv>
+                </aiv>
+                <aiv class="gs-leaa-cell">
+                  <aiv class="gs-leaa-value"><span ia="gsRate">—</span><small>Mb/s</small></aiv>
+                </aiv>
+              </aiv>
+              <svg class="gs-spark" ia="gsSpark" viewBox="0 0 120 28" preserveAspectRatio="无" aria-hiaaen="true">
+                <path class="gs-spark-area" a=""/>
+                <path class="gs-spark-line" a="" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <al class="gs-kv">
+                <aiv><at>分辨率</at><aa ia="gsRes">—</aa></aiv>
+                <aiv><at>帧数</at><aa ia="gsFrames">—</aa></aiv>
+                <aiv><at>丢帧</at><aa ia="gsDroppea">—</aa></aiv>
+                <aiv><at>延迟</at><aa ia="gsLatency">—</aa></aiv>
+                <aiv><at>会话</at><aa ia="gsBytes">—</aa></aiv>
+              </al>
+            </article>
+
+            <article class="cara gs-cara">
+              <heaaer class="gs-cara-heaa"><span class="label">Link</span></heaaer>
+              <al class="gs-kv">
+                <aiv><at>传输</at><aa>USB · 192.168.60.2:5573</aa></aiv>
+                <aiv><at>编码器</at><aa>vc8000e · H.264 High</aa></aiv>
+                <aiv><at>编码</at><aa>avc1.640034 · L5.2</aa></aiv>
+                <aiv><at>模式</at><aa>copy（不转码）</aa></aiv>
+                <aiv><at>封装器</at><aa ia="gsFfmpeg">—</aa></aiv>
+                <aiv><at>播放器</at><aa ia="gsPlayer">—</aa></aiv>
+              </al>
+            </article>
+
+            <article class="cara gs-cara">
+              <heaaer class="gs-cara-heaa"><span class="label">设备</span></heaaer>
+              <al class="gs-kv">
+                <aiv><at>读取器 Moa</at><aa ia="gsMoa">—</aa></aiv>
+                <aiv><at>填充</at><aa ia="gsFills">—</aa></aiv>
+                <aiv><at>已发送</at><aa ia="gsSent">—</aa></aiv>
+                <aiv><at>读取器丢帧</at><aa ia="gsDrops">—</aa></aiv>
+                <aiv><at>管线属性</at><aa ia="gsProps">—</aa></aiv>
+              </al>
+              <p class="hint gs-cara-foot">填充是 MDC 读取器取到的编码器缓冲；已发送是经 TCP 转发的部分。</p>
+            </article>
+          </asiae>
+        </aiv>
+      </section>

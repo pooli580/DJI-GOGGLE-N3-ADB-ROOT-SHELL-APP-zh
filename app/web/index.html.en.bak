@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en" data-accent="purple" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>N3 ROOT</title>
+<link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pc-goggles.css">
+<link rel="stylesheet" href="goggles-stream.css">
+</head>
+<body data-mode="pending">
+
+<!-- Icon sprite: 24px grid, 1.75 stroke, round joins -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0V7.5zM12 17v4.5"/></symbol>
+  <symbol id="i-goggles" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="4.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><path d="M10.2 12h3.6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M7.5 9.5l3 2.5-3 2.5M13 15h3.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.75-9 4.75-9-4.75 9-4.75z"/><path d="M3 12.75l9 4.75 9-4.75"/><path d="M3 16.75l9 4.75 9-4.75" opacity=".5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 20v-6M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4M2.5 14h5M9.5 8h5M16.5 16h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 10.5A7.5 7.5 0 0 0 6 7.2M4.5 4v4h4M4.5 13.5A7.5 7.5 0 0 0 18 16.8M19.5 20v-4h-4"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><circle cx="12" cy="19" r="2.2"/><path d="M12 16.8V3M12 3l-2 2.6M12 3l2 2.6M12 13.5l-4.5-2.4V8.5M12 11.5l4.5-2.2V7.2"/><path d="M15.5 5.2h2v2h-2z"/><circle cx="7.5" cy="7.6" r="1"/></symbol>
+  <symbol id="i-root" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V5.8L12 3z"/><path d="M12.8 7.8L10 12.4h4l-2.8 4.6"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="5.5" y="9" width="13" height="11" rx="4"/><path d="M8.5 9a3.5 3.5 0 0 1 7 0M9 4.5l1.4 2M15 4.5l-1.4 2M9.8 14h.01M14.2 14h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8h2.8l1.8-2.5h5.8L16.7 8h2.8A1.5 1.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.9 11.5A2 2 0 0 0 9.4 20.5h5.2a2 2 0 0 0 2-1.9L17.5 7M9.5 7V4.5h5V7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3L2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5L4 9.5l5-5"/><path d="M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-4.8-4.8L7 20"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6v5.9l-3.6 1.8v-7.7L4 5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8l-5-5z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v14M6.5 13l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7L11 3.5z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.3" r="1"/><circle cx="14.8" cy="7.3" r="1"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5h11A2.5 2.5 0 1 0 15 6.5v11a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 17.5v-11z"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">N3</span>
+      <div>
+        <div class="brand-name">N3 ROOT</div>
+        <div class="brand-sub">Goggles control deck</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+
+      <div class="nav-label">Device</div>
+      <button class="nav-item" data-go="connection"><svg class="i"><use href="#i-plug"/></svg><span>Connection</span><kbd>Alt 1</kbd></button>
+      <button class="nav-item" data-go="live"><svg class="i"><use href="#i-goggles"/></svg><span>E420Z</span><kbd>Alt 2</kbd></button>
+      <button class="nav-item" data-go="sparrow"><svg class="i"><use href="#i-radio"/></svg><span>Sparrow2</span><kbd>Alt 3</kbd></button>
+      <button class="nav-item" data-go="pcstream"><svg class="i"><use href="#i-monitor"/></svg><span>PC → Goggles</span><kbd>Alt 8</kbd></button>
+<button class="nav-item" data-go="gstream"><svg class="i"><use href="#i-camera"/></svg><span>Goggles Stream</span><kbd>Alt 9</kbd></button>
+
+      <div class="nav-label">System</div>
+      <button class="nav-item" data-go="shell"><svg class="i"><use href="#i-terminal"/></svg><span>Root Shell</span><kbd>Alt 4</kbd></button>
+      <button class="nav-item" data-go="mods"><svg class="i"><use href="#i-layers"/></svg><span>Mods &amp; UI</span><kbd>Alt 5</kbd></button>
+      <button class="nav-item" data-go="logs"><svg class="i"><use href="#i-list"/></svg><span>Logs</span><kbd>Alt 6</kbd></button>
+      <button class="nav-item" data-go="settings"><svg class="i"><use href="#i-sliders"/></svg><span>Settings</span><kbd>Alt 7</kbd></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-device">
+        <span class="dot" id="sideDot" data-on="false"></span>
+        <div class="side-device-text">
+          <div class="side-device-name">DJI Goggles N3</div>
+          <div class="side-device-sub" id="sideSub">Connecting…</div>
+        </div>
+      </div>
+      <div class="side-mock" id="sideMock" hidden>
+        <svg class="i"><use href="#i-info"/></svg>Mock data · browser preview
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main" id="main">
+    <header class="topbar" id="topbar">
+      <div class="topbar-title" id="pageHead">
+        <div class="crumbs"><span id="crumbGroup">Device</span><svg class="i"><use href="#i-chevron"/></svg><span id="crumbPage">Connection</span></div>
+        <div class="title-row">
+          <h1 id="pageTitle">Connection</h1>
+          <span class="badge" id="pageRisk" data-risk="RISKY">Risky</span>
+        </div>
+        <p class="subtitle" id="pageSubtitle"></p>
+      </div>
+
+      <div class="topbar-tools">
+        <span class="chip-mock" id="mockChip" hidden title="No pywebview host — showing deterministic mock data">MOCK</span>
+        <div class="pills" role="group" aria-label="Link status">
+          <span class="pill" id="pill-usb" data-on="false"><span class="dot" data-on="false"></span>USB</span>
+          <span class="pill" id="pill-root" data-on="false"><span class="dot" data-on="false"></span>ROOT</span>
+          <span class="pill" id="pill-adb" data-on="false"><span class="dot" data-on="false"></span>ADB</span>
+        </div>
+        <button class="search-btn" id="openPalette" aria-label="Open command palette (Ctrl+K)">
+          <svg class="i"><use href="#i-search"/></svg><span>Search or run…</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="refreshBtn" data-busy-key="status" aria-label="Refresh status (Ctrl+R)" title="Refresh status (Ctrl+R)">
+          <svg class="i"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ============ Connection ============ -->
+      <section class="page" id="page-connection" aria-labelledby="pageTitle">
+        <div class="grid cols-3 stagger">
+          <article class="card lift stat" id="stat-usb" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-usb"/></svg></span>
+              <span class="label">USB device</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:132px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:180px"></span></div>
+          </article>
+          <article class="card lift stat" id="stat-root" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-root"/></svg></span>
+              <span class="label">Root shell</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:96px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:160px"></span></div>
+          </article>
+          <article class="card lift stat" id="stat-adb" data-on="false">
+            <div class="stat-top">
+              <span class="tile-icon"><svg class="i"><use href="#i-bug"/></svg></span>
+              <span class="label">ADB</span>
+              <span class="dot" data-on="false"></span>
+            </div>
+            <div class="stat-value" data-field="value"><span class="skeleton" style="--w:110px"></span></div>
+            <div class="stat-sub" data-field="sub"><span class="skeleton" style="--w:150px"></span></div>
+          </article>
+        </div>
+
+        <article class="card setup-card" id="setupCheck">
+          <header class="card-head">
+            <div>
+              <div class="label">Before you start</div>
+              <h2 class="card-title">Environment check</h2>
+            </div>
+            <span class="badge" data-tone="accent" id="setupBadge">Check</span>
+          </header>
+          <dl class="kv" id="setupRows">
+            <div class="kv-row"><dt>Firmware</dt><dd>Waiting for status…</dd></div>
+          </dl>
+          <p class="hint" id="setupNote">Tested on firmware <strong>0900</strong> only; 1300 is experimental.
+            Close DJI Assistant 2 completely and run N3 ROOT as Administrator before Start root.</p>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-warn" id="setupAdmin" type="button" hidden>Relaunch as administrator</button>
+            <button class="btn btn-sm" id="setupCloseDji" type="button" hidden>Close DJI Assistant 2</button>
+          </div>
+        </article>
+
+        <div class="grid conn-mid section stagger">
+          <article class="card device">
+            <header class="card-head">
+              <div class="device-id">
+                <span class="device-art"><svg class="i"><use href="#i-goggles"/></svg></span>
+                <div class="min0">
+                  <div class="label">Device</div>
+                  <h2 class="device-name" id="devName">DJI Goggles N3</h2>
+                  <div class="device-serial mono" id="devSerial"><span class="skeleton" style="--w:120px"></span></div>
+                </div>
+              </div>
+              <span class="badge" data-tone="accent" id="devVersion">v—</span>
+            </header>
+            <div class="metrics">
+              <div class="metric"><div class="label">Links up</div><div class="metric-value"><span id="mLinks">0</span><small>/3</small></div></div>
+              <div class="metric"><div class="label">UI PID</div><div class="metric-value"><span id="mPid">—</span></div></div>
+              <div class="metric"><div class="label">Mods installed</div><div class="metric-value"><span id="mMods">—</span></div></div>
+            </div>
+            <dl class="kv" id="devKv">
+              <div class="kv-row"><dt><span class="skeleton" style="--w:70px"></span></dt><dd><span class="skeleton" style="--w:60px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:60px"></span></dt><dd><span class="skeleton" style="--w:50px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:80px"></span></dt><dd><span class="skeleton" style="--w:56px"></span></dd></div>
+              <div class="kv-row"><dt><span class="skeleton" style="--w:64px"></span></dt><dd><span class="skeleton" style="--w:70px"></span></dd></div>
+            </dl>
+          </article>
+
+          <article class="card checklist">
+            <header class="card-head">
+              <div>
+                <div class="label">First run</div>
+                <h2 class="card-title">Setup checklist</h2>
+              </div>
+              <span class="step-count mono" id="stepCount">0 of 4</span>
+            </header>
+            <div class="progress" aria-hidden="true"><span id="stepBar"></span></div>
+            <ol class="steps" id="steps">
+              <li class="step" data-step="usb">
+                <span class="step-mark">1</span>
+                <div class="min0"><div class="step-title">Connect USB</div><div class="step-hint">USB-C data cable to the goggles.</div></div>
+              </li>
+              <li class="step" data-step="root">
+                <span class="step-mark">2</span>
+                <div class="min0"><div class="step-title">Start root</div><div class="step-hint">Opens the uid 0 shell.</div></div>
+                <button class="btn btn-sm btn-danger" data-action="start_root">Start</button>
+              </li>
+              <li class="step" data-step="adb">
+                <span class="step-mark">3</span>
+                <div class="min0"><div class="step-title">Enable ADB</div><div class="step-hint">Device re-enumerates once.</div></div>
+                <button class="btn btn-sm btn-warn" data-action="enable_adb">Enable</button>
+              </li>
+              <li class="step" data-step="live">
+                <span class="step-mark">4</span>
+                <div class="min0"><div class="step-title">Open E420Z</div><div class="step-hint">Mirror the goggles display.</div></div>
+                <button class="btn btn-sm" data-go="live">Open</button>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Actions</h2>
+            <p>Every action carries its safety level. Experimental and risky actions ask before they run.</p>
+          </div>
+        </div>
+        <div class="grid actions-grid stagger" id="actionsGrid"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>Safety legend</h2>
+            <p>The same three levels are used on every page, button and confirmation.</p>
+          </div>
+        </div>
+        <div class="grid cols-3 stagger" data-safety-key="cards"></div>
+      </section>
+
+      <!-- ============ E420Z ============ -->
+      <section class="page" id="page-live" aria-labelledby="pageTitle">
+        <div class="grid live-layout stagger">
+          <div class="card stage-card">
+            <div class="stage" id="stage" data-state="idle">
+              <div class="stage-frames">
+                <img class="stage-frame is-front" alt="Live goggles display">
+                <img class="stage-frame" alt="">
+              </div>
+              <div class="stage-empty">
+                <div class="stage-empty-inner">
+                  <span class="empty-icon"><svg class="i"><use href="#i-goggles"/></svg></span>
+                  <h3 id="stageTitle">Live preview is off</h3>
+                  <p id="stageText">Start live to mirror the goggles display.</p>
+                </div>
+              </div>
+              <div class="stage-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="hud">
+                <span class="chip chip-live" id="chipLive" data-on="false"><span class="dot" data-on="false"></span><span>OFF</span></span>
+                <span class="chip" id="chipRes">—</span>
+                <span class="chip" id="chipFps">— fps</span>
+                <span class="chip hud-end" id="chipFrames">0 frames</span>
+              </div>
+            </div>
+            <div class="stage-note">
+              <svg class="i"><use href="#i-info"/></svg>
+              <span>Starting live restarts the goggles UI — the headset screen blanks for a few seconds. Frames are pulled over USB and never leave this PC.</span>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">Stream</div><h2 class="card-title">Live control</h2></div>
+                <span class="badge" data-risk="EXPERIMENTAL">Experimental</span>
+              </header>
+              <div class="field-label">Resolution</div>
+              <div class="scale-grid" id="scaleGrid" role="radiogroup" aria-label="Live resolution"></div>
+              <div class="btn-row">
+                <button class="btn btn-primary grow" id="liveStart" data-busy-key="live_start"><svg class="i"><use href="#i-play"/></svg>Start live</button>
+                <button class="btn" id="liveStop" data-busy-key="live_stop" disabled><svg class="i"><use href="#i-stop"/></svg>Stop</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">Capture</div><h2 class="card-title">Screenshot</h2></div>
+                <span class="badge" data-risk="SAFE">Safe</span>
+              </header>
+              <button class="shot" id="shotThumb" disabled aria-label="Open last screenshot">
+                <img id="shotImg" alt="" hidden>
+                <span class="shot-empty" id="shotEmpty"><svg class="i"><use href="#i-image"/></svg>No screenshot yet</span>
+              </button>
+              <div class="shot-meta mono" id="shotMeta">Captures are saved on the goggles.</div>
+              <button class="btn grow full" id="shotBtn" data-busy-key="capture_screen"><svg class="i"><use href="#i-camera"/></svg>Capture screen</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Sparrow2 ============ -->
+      <section class="page" id="page-sparrow" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info">
+            <span class="banner-icon"><svg class="i"><use href="#i-lock"/></svg></span>
+            <div>
+              <h3>Read-only radio inspection <span class="badge" data-tone="accent">Read-only</span></h3>
+              <p>Sparrow2 is the goggles' radio subsystem. This page reads reports and tool inventories, and can dump the encoded liveview the S2 already sends over its own USB link. There is no transmit, no jamming and no IQ/ADC access — the backend does not expose them.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid cols-3 stagger">
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-radio"/></svg></span>
+            <h3>Radio report</h3>
+            <p>Link state, firmware and capability flags as structured data.</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_report" data-busy-key="sparrow_report"><svg class="i"><use href="#i-play"/></svg>Run report</button>
+          </article>
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-cpu"/></svg></span>
+            <h3>Tool inventory</h3>
+            <p>Radio binaries and device nodes present on the goggles.</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_tools" data-busy-key="sparrow_tools"><svg class="i"><use href="#i-list"/></svg>List tools</button>
+          </article>
+          <article class="card lift tool">
+            <span class="tile-icon"><svg class="i"><use href="#i-terminal"/></svg></span>
+            <h3>Console help</h3>
+            <p>Read-only commands accepted by the Sparrow2 console.</p>
+            <button class="btn btn-sm" data-sparrow="sparrow_console" data-busy-key="sparrow_console"><svg class="i"><use href="#i-info"/></svg>Show help</button>
+          </article>
+        </div>
+
+        <article class="card s2-card stagger" data-risk="EXPERIMENTAL">
+          <header class="card-head">
+            <div class="min0">
+              <div class="label">Receiver capture</div>
+              <h2 class="card-title">S2 video (H.265)</h2>
+            </div>
+            <span class="badge" data-risk="EXPERIMENTAL">Experimental</span>
+          </header>
+          <p class="hint">
+            Dumps the encoded liveview that the S2 already sends over its USB bulk
+            endpoints (main <code>0x84</code> 1920×1080, secondary <code>0x81</code> 640×360).
+            Receive-only: it never starts the link, never re-routes video and never
+            writes outside <code>/data/local/tmp/s2cap</code>. Decoding happens on the PC.
+          </p>
+          <p class="hint s2-blocked">
+            <strong>Not supported on this build.</strong> The vendor encoded-capture
+            path needs a read-only system config (or a flash dump), both outside
+            the project safety rules. Use the E420Z display mirror or Goggles
+            Stream for decoded video. Probe still works.
+          </p>
+          <div class="s2-controls">
+            <label class="s2-field">
+              <span>Stream</span>
+              <select id="s2Iface">
+                <option value="main">Main · 1920×1080</option>
+                <option value="secondary">Secondary · 640×360</option>
+                <option value="none">Auto (no -p)</option>
+              </select>
+            </label>
+            <label class="s2-field">
+              <span>Seconds</span>
+              <select id="s2Seconds">
+                <option value="4">4</option>
+                <option value="8" selected>8</option>
+                <option value="15">15</option>
+              </select>
+            </label>
+            <div class="s2-actions">
+              <button class="btn btn-sm" data-s2="probe"><svg class="i"><use href="#i-info"/></svg>Probe</button>
+              <button class="btn btn-sm btn-primary" data-s2="capture"><svg class="i"><use href="#i-camera"/></svg>Capture</button>
+              <button class="btn btn-sm" data-s2="pull"><svg class="i"><use href="#i-arrow-down"/></svg>Pull</button>
+              <button class="btn btn-sm btn-danger" data-s2="stop"><svg class="i"><use href="#i-stop"/></svg>Stop</button>
+            </div>
+          </div>
+          <div class="s2-files" id="s2Files" hidden></div>
+          <p class="hint s2-note">
+            Link start/stop (<code>006E0001</code>/<code>006E0000</code>) is not
+            configured on this build — the <code>start_cmd</code> and
+            <code>finish_cmd</code> arrays in <code>wlm_cfg.json</code> are empty.
+          </p>
+        </article>
+
+        <div class="grid sparrow-bottom section stagger">
+          <article class="card">
+            <header class="card-head">
+              <div class="min0"><div class="label">Output</div><h2 class="card-title" id="sparrowSource">Nothing loaded yet</h2></div>
+              <button class="icon-btn" id="sparrowCopy" aria-label="Copy output" title="Copy output"><svg class="i"><use href="#i-copy"/></svg></button>
+            </header>
+            <pre class="console sparrow-out" id="sparrowOut">Run a report, tool inventory or console help to see output here.</pre>
+          </article>
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">Reference</div><h2 class="card-title">Documentation</h2></div>
+            </header>
+            <p class="hint">Shipped in the app folder. Paths are relative to the project root.</p>
+            <ul class="doc-list">
+              <li>
+                <span class="doc-icon"><svg class="i"><use href="#i-file"/></svg></span>
+                <div class="min0"><button class="doc-link mono" data-doc="docs/SPARROW2.md">docs/SPARROW2.md</button><div class="hint">Subsystem overview and read-only interface</div></div>
+                <button class="icon-btn sm" data-copy="docs/SPARROW2.md" aria-label="Copy path docs/SPARROW2.md"><svg class="i"><use href="#i-copy"/></svg></button>
+              </li>
+              <li>
+                <span class="doc-icon"><svg class="i"><use href="#i-file"/></svg></span>
+                <div class="min0"><button class="doc-link mono" data-doc="docs/SPARROW2-EVIDENCE.md">docs/SPARROW2-EVIDENCE.md</button><div class="hint">Captured evidence and findings</div></div>
+                <button class="icon-btn sm" data-copy="docs/SPARROW2-EVIDENCE.md" aria-label="Copy path docs/SPARROW2-EVIDENCE.md"><svg class="i"><use href="#i-copy"/></svg></button>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PC -> Goggles ============ -->
+      <section class="page" id="page-pcstream" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info">
+            <span class="banner-icon"><svg class="i"><use href="#i-monitor"/></svg></span>
+            <div>
+              <h3>PC → goggles · 1080p60 hardware tunnel <span class="badge" data-risk="EXPERIMENTAL">Experimental</span></h3>
+              <p>NVENC → USB TCP 5572 → <code>vc8000d</code> → <code>extra_blending</code>. No JPEG, no <code>fb_receiver</code>, no extra copy. Measured <b>60.0 fps</b> at 1080p. Power off the O4 air unit first: it shares the display sink and can hold a D-Log M colour mode.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger">
+          <article class="card pcstream-status">
+            <header class="pcstream-hero">
+              <div class="pcstream-state">
+                <div class="label">Tunnel</div>
+                <span class="pcstream-pill" id="pcPill" data-on="false" role="status" aria-live="polite">
+                  <span class="dot" data-on="false"></span><span id="pcPillText">Idle</span>
+                </span>
+              </div>
+              <div class="pcstream-actions">
+                <button class="btn btn-sm btn-ghost" id="pcRefresh" title="Refresh status"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+                <div class="pcstream-toggle">
+                  <button class="btn btn-primary" id="pcStart" data-busy-key="pc_start"><svg class="i"><use href="#i-play"/></svg>Start tunnel</button>
+                  <button class="btn btn-danger" id="pcStop" data-busy-key="pc_stop" disabled><svg class="i"><use href="#i-stop"/></svg>Stop tunnel</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="pcstream-metrics">
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top">
+                  <span class="label">FPS</span>
+                  <span class="pcstream-legend"><i></i>target 60</span>
+                </div>
+                <div class="pcstream-value"><span id="pcFps">0</span><small>fps</small></div>
+                <svg class="pcstream-spark" id="pcSparkFps" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+                  <line class="pcstream-spark-target" x1="0" x2="120" y1="-10" y2="-10" vector-effect="non-scaling-stroke"/>
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-primary">
+                <div class="pcstream-metric-top"><span class="label">Throughput</span></div>
+                <div class="pcstream-value"><span id="pcKbps">0</span><small>Mb/s</small></div>
+                <svg class="pcstream-spark" id="pcSparkKbps" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="pcstream-spark-area" d=""/>
+                  <path class="pcstream-spark-line" d="" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="pcstream-metric is-quiet">
+                <div class="pcstream-metric-top"><span class="label">Frames</span></div>
+                <div class="pcstream-value"><span id="pcFrames">0</span></div>
+                <p class="pcstream-metric-note">sent this session</p>
+              </div>
+            </div>
+
+            <p class="hint pcstream-hint" id="pcHint">Idle. Start the root shell on Connection, then press Start tunnel.</p>
+          </article>
+
+          <article class="card pcstream-strip">
+            <h2 class="pcstream-strip-title"><span class="label">Settings</span></h2>
+            <div class="pcstream-ctls">
+              <label class="pcstream-ctl">
+                <span>Codec</span>
+                <select class="select" id="pcCodecSel">
+                  <option value="h264">H.264 · proven 1080p60</option>
+                  <option value="h265">H.265 · efficient</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl">
+                <span>Bitrate</span>
+                <select class="select" id="pcBitrateSel">
+                  <option value="20000000">20 Mbps</option>
+                  <option value="30000000" selected>30 Mbps</option>
+                  <option value="40000000">40 Mbps</option>
+                  <option value="50000000">50 Mbps</option>
+                  <option value="60000000">60 Mbps</option>
+                </select>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>Cursor</span>
+                <input type="checkbox" id="pcCursor" checked>
+              </label>
+              <label class="pcstream-ctl pvg-check">
+                <span>Auto 1080p</span>
+                <input type="checkbox" id="pcAutoDisplay" checked>
+              </label>
+            </div>
+            <p class="pcstream-tip">H.264 is the default. H.265 is tested at 60 fps / ~20 Mbps. Power off the O4 first.</p>
+            <button class="btn btn-sm" id="pcSave"><svg class="i"><use href="#i-check"/></svg>Save</button>
+          </article>
+        </div>
+
+        <div class="stagger">
+          <article class="card pvg-flow-card">
+            <div class="label">Tunnel</div>
+            <div class="pvg-flow">
+              <span class="pvg-node">NVENC</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">USB · 192.168.60.2:5572</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">vc8000d</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node is-accent">extra_blending</span><span class="pvg-arrow">→</span>
+              <span class="pvg-node">panel · 60 Hz</span>
+            </div>
+          </article>
+
+          <article class="card pvg-display-card">
+            <div class="label">PC display</div>
+            <div class="pvg-display-row">
+              <span id="pcDisplayMode" class="pvg-mode">—</span>
+              <button class="btn btn-sm btn-ghost" id="pcDisplaySwitch">Switch to 1080p</button>
+              <button class="btn btn-sm btn-ghost" id="pcDisplayRestore">Restore</button>
+            </div>
+            <p class="pcstream-tip">Auto switches before Start and restores on Stop. Stop the tunnel to change manually.</p>
+          </article>
+        </div>
+
+        <div class="grid pcstream-bottom stagger">
+          <article class="card pcstream-encode">
+            <header class="card-head">
+              <div class="min0"><div class="label">Stream</div><h2 class="card-title">Sender stats</h2></div>
+            </header>
+            <dl class="pcstream-kv">
+              <div><dt>Resolution</dt><dd id="pcSize">—</dd></div>
+              <div><dt>Codec</dt><dd id="pcCodec">—</dd></div>
+              <div><dt>Target bitrate</dt><dd id="pcTargetRate">—</dd></div>
+              <div><dt>Actual bitrate</dt><dd id="pcActualRate">—</dd></div>
+              <div><dt>FPS</dt><dd id="pcFpsStat">—</dd></div>
+              <div><dt>Frames sent</dt><dd id="pcFramesStat">—</dd></div>
+              <div><dt>NVENC encode</dt><dd id="pcEncode">—</dd></div>
+              <div><dt>Drops</dt><dd id="pcDrops">0</dd></div>
+            </dl>
+          </article>
+
+          <article class="card pcstream-receiver">
+            <header class="card-head">
+              <div class="min0"><div class="label">Device</div><h2 class="card-title">Hardware tunnel</h2></div>
+            </header>
+            <dl class="pcstream-facts">
+              <div><dt>Decoder</dt><dd>avc.vc8000d</dd></div>
+              <div><dt>Tunnel</dt><dd id="pcTunnel">—</dd></div>
+              <div><dt>Device frames</dt><dd id="pcDeviceFrames">—</dd></div>
+              <div><dt>Input returns</dt><dd id="pcInputEmpty">—</dd></div>
+              <div><dt>UI pid</dt><dd id="pcUi">—</dd></div>
+            </dl>
+            <pre class="console pcstream-log" id="pcLog">Start the tunnel to see device state.</pre>
+          </article>
+        </div>
+
+        <script>
+          (function () {
+            var W = 120, H = 32, N = 30, TARGET = 60;
+            function yOf(v, max) { return (H - 2 - (Math.max(0, v) / max) * (H - 5)).toFixed(1); }
+            function draw(id, samples, floor) {
+              var svg = document.getElementById(id);
+              if (!svg) return 0;
+              var line = svg.querySelector(".pcstream-spark-line"), area = svg.querySelector(".pcstream-spark-area");
+              var pts = (samples || []).slice(-N).map(Number).filter(isFinite);
+              if (pts.length < 2) { line.setAttribute("d", ""); area.setAttribute("d", ""); return 0; }
+              var max = Math.max(floor || 0, Math.max.apply(null, pts)) * 1.12 || 1;
+              var step = pts.length > 1 ? W / (pts.length - 1) : W, x0 = 0;
+              var d = pts.map(function (v, i) { return (i ? "L" : "M") + (x0 + i * step).toFixed(1) + " " + yOf(v, max); }).join("");
+              line.setAttribute("d", d);
+              area.setAttribute("d", d + "L" + W + " " + H + "L" + x0.toFixed(1) + " " + H + "Z");
+              return max;
+            }
+            window.pcSparkline = function (samples, kind) {
+              if (samples && !Array.isArray(samples)) {
+                if (samples.kbps) window.pcSparkline(samples.kbps, "kbps");
+                if (samples.fps) window.pcSparkline(samples.fps, "fps");
+                return;
+              }
+              if (kind === "kbps") { draw("pcSparkKbps", samples, 0); return; }
+              var max = draw("pcSparkFps", samples, TARGET);
+              var t = document.querySelector("#pcSparkFps .pcstream-spark-target");
+              var y = max && TARGET ? yOf(TARGET, max) : -10;
+              if (t) { t.setAttribute("y1", y); t.setAttribute("y2", y); }
+            };
+          })();
+        </script>
+      </section>
+
+      <!-- ============ Goggles Stream ============ -->
+      <!-- Insert immediately after the #page-pcstream section. Driven by goggles-stream.js (window.GogglesStream). -->
+      <section class="page gs-page" id="page-gstream" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-info gs-banner">
+            <span class="banner-icon"><svg class="i"><use href="#i-goggles"/></svg></span>
+            <div class="min0">
+              <h3>Goggles encoder → this PC <span class="badge" data-risk="EXPERIMENTAL">Experimental</span><span class="badge" data-tone="accent">Read-only</span></h3>
+              <p>A second <code>vc8000e</code> encoder is fed from the LCDC writeback through the MDC reader, replacing the vendor pipe's 10 Mbps cap with a 60 Mbps target. The PC normalizes it to a clean 60 fps with NVENC (copy fallback) and serves fMP4. The page only reads the stream and never changes anything on the goggles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger">
+          <!-- Hero: state, one-line session summary, transport controls -->
+          <article class="card gs-hero" id="gsHero" data-state="idle">
+            <div class="gs-hero-state">
+              <div class="label">Stream</div>
+              <div class="gs-hero-row">
+                <span class="gs-pill" id="gsPill" data-state="idle" role="status" aria-live="polite">
+                  <span class="gs-pill-dot" aria-hidden="true"></span><span id="gsPillText">Idle</span>
+                </span>
+                <span class="gs-hero-meta mono" id="gsHeroMeta">No active session</span>
+              </div>
+            </div>
+            <div class="gs-hero-actions">
+              <span class="badge" data-risk="EXPERIMENTAL">Experimental</span>
+              <button class="btn btn-sm btn-ghost" id="gsRefresh" type="button" title="Refresh stream info"><svg class="i"><use href="#i-refresh"/></svg><span>Refresh</span></button>
+              <label class="gs-rate" title="Goggles encoder target bitrate">
+                <span>Bitrate</span>
+                <select id="gsBitrate" aria-label="Goggles bitrate">
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="40" selected>40</option>
+                  <option value="60">60</option>
+                </select>
+                <span>Mbps</span>
+              </label>
+              <button class="btn btn-sm btn-ghost" id="gsRec" type="button" title="Save the raw goggles H.264 (original quality)"><span>Record original</span></button>
+              <button class="btn btn-sm gs-fs-btn" id="gsFsBtn" type="button" data-fs="off" aria-pressed="false" title="Fullscreen (F or double-click the video)">
+                <span class="gs-glyph gs-fs-enter" aria-hidden="true">⛶</span><svg class="i gs-fs-exit" aria-hidden="true"><use href="#i-x"/></svg><span id="gsFsLabel">Fullscreen</span>
+              </button>
+              <span class="gs-divider" aria-hidden="true"></span>
+              <button class="btn btn-danger" id="gsStop" type="button" disabled><svg class="i"><use href="#i-stop"/></svg><span>Stop stream</span></button>
+              <button class="btn btn-primary" id="gsStart" type="button"><svg class="i"><use href="#i-play"/></svg><span>Start stream</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid gs-layout stagger">
+          <!-- Stage: 16:9 video with HUD and state overlays -->
+          <div class="card gs-stage-card">
+            <div class="gs-stage" id="gsStage" data-state="idle" data-video="none" data-mock="false" tabindex="0" aria-label="Goggles video. Double-click or press F for fullscreen.">
+              <video class="gs-video" id="gsVideo" muted autoplay playsinline disablepictureinpicture disableremoteplayback aria-label="Live goggles video"></video>
+
+              <!-- Mock placeholder: only shown in browser preview -->
+              <div class="gs-mock" aria-hidden="true">
+                <div class="gs-mock-grid"></div>
+                <div class="gs-mock-horizon"></div>
+                <div class="gs-mock-reticle"><span></span></div>
+                <div class="gs-mock-sweep"></div>
+                <div class="gs-mock-tag mono">MOCK FEED · 1920×1080 · H.264 High</div>
+              </div>
+
+              <div class="gs-overlay" id="gsOverlay">
+                <div class="gs-overlay-inner">
+                  <span class="empty-icon gs-overlay-icon"><svg class="i"><use id="gsOverlayIcon" href="#i-goggles"/></svg></span>
+                  <h3 id="gsOverlayTitle">Stream is off</h3>
+                  <p id="gsOverlayText">Press Start stream to watch the goggles' encoder output.</p>
+                </div>
+              </div>
+
+              <button class="gs-play" id="gsPlay" type="button" hidden>
+                <span class="gs-play-icon"><svg class="i"><use href="#i-play"/></svg></span>
+                <span>Click to play</span>
+              </button>
+
+              <div class="gs-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+              <div class="gs-hud gs-hud-top">
+                <span class="chip gs-chip-live" id="gsChipLive"><span class="gs-pill-dot" aria-hidden="true"></span><span id="gsChipLiveText">OFF</span></span>
+                <span class="chip" id="gsChipRes">—</span>
+                <span class="chip" id="gsChipFps">— fps</span>
+                <span class="chip gs-hud-end gs-tc" id="gsChipTc" title="Timecode derived from frame count">TC --:--:--:--</span>
+              </div>
+              <div class="gs-hud gs-hud-bottom">
+                <span class="chip" id="gsChipRate">— Mb/s</span>
+                <span class="chip gs-chip-mock" id="gsChipMock" hidden>MOCK</span>
+                <button class="icon-btn sm gs-hud-end gs-stage-fs" id="gsStageFs" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)"><span class="gs-glyph" aria-hidden="true">⛶</span></button>
+              </div>
+            </div>
+
+            <div class="gs-statusline">
+              <svg class="i"><use id="gsStatusIcon" href="#i-info"/></svg>
+              <span class="gs-status-text" id="gsStatus">Idle. Press Start stream, then double-click the video or press F for fullscreen.</span>
+              <span class="gs-url mono" id="gsUrl" title="Stream URL">—</span>
+            </div>
+          </div>
+
+          <!-- Telemetry rail -->
+          <aside class="gs-rail" aria-label="Stream telemetry">
+            <div class="gs-note" id="gsNote" data-tone="risky" hidden>
+              <svg class="i"><use href="#i-alert"/></svg>
+              <div class="min0">
+                <div class="gs-note-title" id="gsNoteTitle">Stream error</div>
+                <p class="hint" id="gsNoteText"></p>
+              </div>
+            </div>
+
+            <article class="card gs-card">
+              <header class="gs-card-head">
+                <span class="label">Stream</span>
+                <span class="gs-card-aside mono" id="gsSparkLabel">bitrate · 60 s</span>
+              </header>
+              <div class="gs-lead">
+                <div class="gs-lead-cell">
+                  <div class="gs-lead-value"><span id="gsFps">—</span><small>fps</small></div>
+                </div>
+                <div class="gs-lead-cell">
+                  <div class="gs-lead-value"><span id="gsRate">—</span><small>Mb/s</small></div>
+                </div>
+              </div>
+              <svg class="gs-spark" id="gsSpark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                <path class="gs-spark-area" d=""/>
+                <path class="gs-spark-line" d="" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <dl class="gs-kv">
+                <div><dt>Resolution</dt><dd id="gsRes">—</dd></div>
+                <div><dt>Frames</dt><dd id="gsFrames">—</dd></div>
+                <div><dt>Dropped</dt><dd id="gsDropped">—</dd></div>
+                <div><dt>Latency</dt><dd id="gsLatency">—</dd></div>
+                <div><dt>Session</dt><dd id="gsBytes">—</dd></div>
+              </dl>
+            </article>
+
+            <article class="card gs-card">
+              <header class="gs-card-head"><span class="label">Link</span></header>
+              <dl class="gs-kv">
+                <div><dt>Transport</dt><dd>USB · 192.168.60.2:5573</dd></div>
+                <div><dt>Encoder</dt><dd>vc8000e · H.264 High</dd></div>
+                <div><dt>Codec</dt><dd>avc1.640034 · L5.2</dd></div>
+                <div><dt>Mode</dt><dd>copy (no transcode)</dd></div>
+                <div><dt>Muxer</dt><dd id="gsFfmpeg">—</dd></div>
+                <div><dt>Player</dt><dd id="gsPlayer">—</dd></div>
+              </dl>
+            </article>
+
+            <article class="card gs-card">
+              <header class="gs-card-head"><span class="label">Device</span></header>
+              <dl class="gs-kv">
+                <div><dt>Reader mod</dt><dd id="gsMod">—</dd></div>
+                <div><dt>Fills</dt><dd id="gsFills">—</dd></div>
+                <div><dt>Sent</dt><dd id="gsSent">—</dd></div>
+                <div><dt>Reader drops</dt><dd id="gsDrops">—</dd></div>
+                <div><dt>Pipeline props</dt><dd id="gsProps">—</dd></div>
+              </dl>
+              <p class="hint gs-card-foot">Fills are encoder buffers the MDC reader picked up; sent are the ones forwarded over TCP.</p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Root Shell ============ -->
+      <section class="page" id="page-shell" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <div class="banner banner-risky">
+            <span class="banner-icon"><svg class="i"><use href="#i-alert"/></svg></span>
+            <div>
+              <h3>Commands run as uid 0 <span class="badge" data-risk="RISKY">Risky</span></h3>
+              <p>Writes to <code>/system</code>, dm-verity changes, partition and bootloader operations are blocked by the backend. Everything else runs exactly as typed — read it before you press Run.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid shell-layout stagger">
+          <article class="card terminal">
+            <div class="term-bar">
+              <span class="dot" id="shellDot" data-on="false"></span>
+              <span class="mono term-host">root@n3 <span class="muted">· uid 0</span></span>
+              <span class="spacer"></span>
+              <button class="icon-btn sm" id="shellCopy" aria-label="Copy shell output" title="Copy output"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button class="icon-btn sm" id="shellClear" aria-label="Clear shell output" title="Clear output"><svg class="i"><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="console term-out" id="shellOut" role="log" aria-live="polite" aria-label="Shell output"></div>
+            <form class="term-input" id="shellForm" autocomplete="off">
+              <span class="prompt" aria-hidden="true">#</span>
+              <label class="sr-only" for="shellInput">Command</label>
+              <input id="shellInput" type="text" spellcheck="false" placeholder="Type a command  ·  ↑ ↓ history">
+              <button type="submit" class="btn btn-sm btn-danger" data-busy-key="run_shell"><svg class="i"><use href="#i-play"/></svg>Run</button>
+            </form>
+          </article>
+
+          <aside class="side-stack">
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">Read-only</div><h2 class="card-title">Quick commands</h2></div>
+              </header>
+              <p class="hint">Inserts into the prompt. Nothing runs until you press Run.</p>
+              <div class="quick-list" id="quickList"></div>
+            </div>
+            <div class="card">
+              <header class="card-head">
+                <div><div class="label">This session</div><h2 class="card-title">History</h2></div>
+                <svg class="i muted"><use href="#i-history"/></svg>
+              </header>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Mods & UI ============ -->
+      <section class="page" id="page-mods" aria-labelledby="pageTitle">
+        <div class="toolbar">
+          <span class="muted" id="modsSummary">Loading mods…</span>
+          <button class="btn btn-sm" id="modsRefresh" data-busy-key="mods_list"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="grid mods-grid stagger" id="modsGrid"></div>
+        <div class="empty" id="modsEmpty" hidden>
+          <span class="empty-icon"><svg class="i"><use href="#i-layers"/></svg></span>
+          <h3 id="modsEmptyTitle">No mods found</h3>
+          <p id="modsEmptyText">The backend reported an empty mod list. Connect the goggles and refresh.</p>
+          <button class="btn btn-sm" data-busy-key="mods_list" id="modsEmptyRefresh"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+      </section>
+
+      <!-- ============ Logs ============ -->
+      <section class="page" id="page-logs" aria-labelledby="pageTitle">
+        <div class="stagger">
+          <article class="card logs-card">
+            <div class="logs-toolbar">
+              <div class="tabs" role="tablist" aria-label="Log source" id="logTabs">
+                <button class="tab" role="tab" data-log="natartos" aria-selected="true">NATARTOS</button>
+                <button class="tab" role="tab" data-log="n3mods" aria-selected="false" tabindex="-1">N3MODS</button>
+                <button class="tab" role="tab" data-log="ui" aria-selected="false" tabindex="-1">UI</button>
+                <button class="tab" role="tab" data-log="capture" aria-selected="false" tabindex="-1">CAPTURE</button>
+                <button class="tab" role="tab" data-log="web" aria-selected="false" tabindex="-1">WEB</button>
+              </div>
+              <label class="field">
+                <svg class="i"><use href="#i-filter"/></svg>
+                <span class="sr-only">Filter lines</span>
+                <input id="logFilter" type="search" placeholder="Filter lines" spellcheck="false">
+              </label>
+              <button class="btn btn-sm toggle" id="autoScroll" aria-pressed="true"><svg class="i"><use href="#i-arrow-down"/></svg>Auto-scroll</button>
+              <button class="icon-btn" id="logCopy" aria-label="Copy visible lines" title="Copy visible lines"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button class="icon-btn" id="logClear" aria-label="Clear view (client-side only)" title="Clear view (client-side only)"><svg class="i"><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="logs-stage">
+              <div class="console logs-console" id="logOut" role="log" aria-label="Log output"></div>
+              <div class="empty logs-empty" id="logEmpty" hidden>
+                <span class="empty-icon"><svg class="i"><use href="#i-list"/></svg></span>
+                <h3 id="logEmptyTitle">No log output yet</h3>
+                <p id="logEmptyText">Lines appear here as soon as the backend reports them.</p>
+              </div>
+            </div>
+            <div class="logs-meta">
+              <span class="live-tag"><span class="dot" id="logDot" data-on="false"></span>Auto-refresh · 3 s</span>
+              <span class="mono" id="logCount">0 lines</span>
+              <span class="spacer"></span>
+              <span id="logUpdated">Not updated yet</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Settings ============ -->
+      <section class="page" id="page-settings" aria-labelledby="pageTitle">
+        <div class="grid settings-grid stagger">
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">Interface</div><h2 class="card-title">Preferences</h2></div>
+              <span class="badge" data-risk="SAFE">Safe</span>
+            </header>
+            <div class="pref">
+              <div><div class="pref-title">Accent</div><div class="hint">Highlight colour across the deck.</div></div>
+              <div class="swatches" id="accentGroup" role="radiogroup" aria-label="Accent colour">
+                <button class="swatch" role="radio" data-accent="purple" style="--sw:#B44BFF" aria-label="Purple" title="Purple"></button>
+                <button class="swatch" role="radio" data-accent="cyan" style="--sw:#22D3EE" aria-label="Cyan" title="Cyan"></button>
+                <button class="swatch" role="radio" data-accent="amber" style="--sw:#F59E0B" aria-label="Amber" title="Amber"></button>
+                <button class="swatch" role="radio" data-accent="rose" style="--sw:#FB7185" aria-label="Rose" title="Rose"></button>
+              </div>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">Motion</div><div class="hint">Transitions, count-ups and live effects.</div></div>
+              <button class="switch" id="motionSwitch" role="switch" aria-checked="true" aria-label="Motion"></button>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">Density</div><div class="hint">Spacing of cards and controls.</div></div>
+              <div class="segmented" id="densityGroup" role="radiogroup" aria-label="Density">
+                <button role="radio" data-density="comfortable" aria-checked="true">Comfortable</button>
+                <button role="radio" data-density="compact" aria-checked="false">Compact</button>
+              </div>
+            </div>
+            <div class="pref">
+              <div><div class="pref-title">Default live scale</div><div class="hint">Preselected on E420Z.</div></div>
+              <select class="select" id="scaleSelect" aria-label="Default live scale"></select>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">Goggles</div><h2 class="card-title">Theme</h2></div>
+              <span class="badge" data-risk="EXPERIMENTAL">Experimental</span>
+            </header>
+            <p class="hint">Applying a theme rewrites UI assets in <code>/vendor</code> and restarts the goggles UI.</p>
+            <div class="theme-list" id="themeList" role="radiogroup" aria-label="Goggles theme">
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+              <div class="theme-skel"><span class="skeleton" style="--w:100%"></span></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-warn" id="themeApply" data-busy-key="apply_theme" disabled><svg class="i"><use href="#i-sparkle"/></svg>Apply theme</button>
+              <button class="btn btn-ghost btn-sm" id="themeReload" data-busy-key="themes"><svg class="i"><use href="#i-refresh"/></svg>Reload</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <div><div class="label">Reference</div><h2 class="card-title">Safety key</h2></div>
+            </header>
+            <div class="safety-list" data-safety-key="list"></div>
+          </article>
+
+          <article class="card danger-card">
+            <header class="card-head">
+              <div><div class="label">Danger</div><h2 class="card-title">Hard limits</h2></div>
+              <span class="badge" data-risk="RISKY">Read this</span>
+            </header>
+            <ul class="danger-list">
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>Never write to <code>/system</code>.</strong> It is verified on every boot.</span></li>
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>dm-verity mode 2 bricks the goggles</strong> on the next reboot.</span></li>
+              <li><svg class="i"><use href="#i-x"/></svg><span><strong>There is no known unbrick</strong> for the N3. Treat every write as permanent.</span></li>
+              <li class="is-ok"><svg class="i"><use href="#i-check"/></svg><span>This app only writes to <code>/vendor</code> and <code>/data/local/tmp</code>.</span></li>
+            </ul>
+          </article>
+
+          <article class="card about span-2">
+            <div class="about-main">
+              <div class="about-brand">
+                <span class="brand-mark" aria-hidden="true">N3</span>
+                <div><h2 class="card-title">N3 ROOT</h2><div class="hint">Local-first control deck for DJI Goggles N3</div></div>
+              </div>
+              <dl class="kv about-kv">
+                <div class="kv-row"><dt>Backend</dt><dd class="mono" id="aboutBackend">—</dd></div>
+                <div class="kv-row"><dt>Web UI</dt><dd class="mono">1.1.0</dd></div>
+                <div class="kv-row"><dt>Data source</dt><dd id="aboutMode">—</dd></div>
+                <div class="kv-row"><dt>Tested on</dt><dd>N3 firmware <strong>0900</strong></dd></div>
+                <div class="kv-row"><dt>Runtime</dt><dd>pywebview · WebView2</dd></div>
+              </dl>
+            </div>
+            <div class="about-side">
+              <p class="session-note"><svg class="i"><use href="#i-info"/></svg><span><strong>Session only.</strong> Shell history, cleared log views and the WEB log live in memory and reset when the app closes. Preferences are saved by the host.</span></p>
+              <div class="shortcuts">
+                <div><span><kbd>Ctrl</kbd><kbd>K</kbd></span>Command palette</div>
+                <div><span><kbd>Alt</kbd><kbd>1–7</kbd></span>Switch page</div>
+                <div><span><kbd>Ctrl</kbd><kbd>R</kbd></span>Refresh status</div>
+                <div><span><kbd>Esc</kbd></span>Close dialog</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ============ Toasts ============ -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ============ Command palette ============ -->
+<div class="overlay palette-overlay" id="paletteOverlay" aria-hidden="true">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-input">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" placeholder="Search pages and actions…" spellcheck="false" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> run</span>
+      <span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <span class="palette-brand"><svg class="i"><use href="#i-command"/></svg>N3 ROOT</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Modal ============ -->
+<div class="overlay modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+    <div class="modal-head">
+      <span class="modal-icon" id="modalIcon"></span>
+      <div class="modal-heading">
+        <span class="badge" id="modalBadge" hidden></span>
+        <h2 id="modalTitle">Confirm</h2>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn modal-confirm" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="goggles-stream.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
